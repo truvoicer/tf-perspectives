@@ -58,24 +58,22 @@ const RouteParameterPickerModal: React.FC<RouteParameterPickerModalProps> = ({
                     </div>
                 ) : (
                     <div className="row g-3">
-                        {/* Left: entity list */}
+                        {/* Left: entity select */}
                         <div className="col-6">
                             <Form.Label className="fw-semibold">Entity</Form.Label>
-                            <div className="list-group">
+                            <Form.Select
+                                value={selectedEntity}
+                                onChange={(e) => handleEntityChange(e.target.value)}
+                            >
+                                <option  value={''}>
+                                    Select an entity
+                                </option>
                                 {parameters.map((p) => (
-                                    <button
-                                        key={p.entity}
-                                        type="button"
-                                        className={
-                                            'list-group-item list-group-item-action' +
-                                            (selectedEntity === p.entity ? ' active' : '')
-                                        }
-                                        onClick={() => handleEntityChange(p.entity)}
-                                    >
+                                    <option key={p.entity} value={p.entity}>
                                         {p.entity}
-                                    </button>
+                                    </option>
                                 ))}
-                            </div>
+                            </Form.Select>
                         </div>
 
                         {/* Right: column text box */}

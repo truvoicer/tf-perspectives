@@ -16,23 +16,16 @@ class PerspectivesCategoryThreadBlock extends PerspectivesBlock
         protected PerspectiveService $perspectiveService
     ) {}
 
-    private function getPerspectiveCategory(): ?PerspectiveCategory
-    {
-        $parameters = $this->getParameters();
-        $category = $parameters['perspective_categories'] ?? null;
-
-        if ($category) {
-            return Override::resolveClass(PerspectiveCategory::class)::where('slug', trim($category))->first();
-        }
-
-        return null;
-    }
     public function inertiaDependencies(
         PageColumnBlock $block,
         Page $page,
     ): array {
         $data = $block->getData();
-        $category = $this->getPerspectiveCategory();
+        $categoryRoute = $this->findRouteByParameter(
+            'perspective_categories',
+            $this->fillRouteParameterModels(['perspective_categories'])
+        );
+        $category = !empty($categoryRoute['model']) ? $categoryRoute['model'] : null;
         return [
             'user' => Inertia::optional(
                 function () {

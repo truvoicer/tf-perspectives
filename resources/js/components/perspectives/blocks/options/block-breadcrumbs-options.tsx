@@ -1,4 +1,4 @@
-import { faLink, faPlus, faTrash, faCode } from '@fortawesome/free-solid-svg-icons';
+import { faLink, faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { usePage } from '@inertiajs/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -16,13 +16,12 @@ import {
     useToastContext,
 } from '@truvoicer/tru-fetcher-core-ui';
 
+import { insertAtCursor } from '@tf-perspectives/lib/route-parameter-utils';
 import { AppMiddleware, Middleware } from '@truvoicer/tru-fetcher-core-ui/lib';
 import { Page, Pagination } from '@truvoicer/tru-fetcher-core-ui/types';
 import { Modal } from 'react-bootstrap';
 import { route } from 'ziggy-js';
-import { insertAtCursor } from '@tf-perspectives/lib/route-parameter-utils';
 import RouteParameterPickerModal from '../../route-parameter-picker-modal';
-
 
 export interface BlockBreadcrumbsOptionsProps extends BlockOptionsSharedProps {}
 
@@ -45,8 +44,7 @@ export default function BlockBreadcrumbsOptions({ block, columnBlockDeleteFileRe
 
     // >>> Route definition for the current block's page.
     // Adjust the path if your API nests it differently (e.g. block?.page?.pageData?.route_definition).
-    const routeDefinition: string | null =
-        (block as any)?.page?.route_definition ?? (block as any)?.page?.pageData?.route_definition ?? null;
+    const routeDefinition: string | null = (block as any)?.page?.route_definition ?? (block as any)?.page?.pageData?.route_definition ?? null;
 
     const [showPageSelectModal, setShowPageSelectModal] = useState(false);
     const [pages, setPages] = useState<Pagination<Page> | null>(null);
@@ -291,12 +289,12 @@ export default function BlockBreadcrumbsOptions({ block, columnBlockDeleteFileRe
 
                                 <div className="row">
                                     <div className="col-md-4 col-12 mb-3">
-                                        {/* >>> Route parameter trigger ABOVE the label field */}
-                                        <div className="d-flex justify-content-end mb-1">
-                                            <Button
+                                        <div className="d-flex justify-content-between align-items-center mb-1" style={{ height: '1.5rem' }}>
+                                            <label className="form-label mb-0">Label</label>
+                                            <button
                                                 type="button"
-                                                variant="primary"
-                                                size="sm"
+                                                className="btn btn-link btn-sm text-decoration-none p-0"
+                                                style={{ fontSize: '0.8rem' }}
                                                 onClick={(e) => {
                                                     e.preventDefault();
                                                     e.stopPropagation();
@@ -304,27 +302,26 @@ export default function BlockBreadcrumbsOptions({ block, columnBlockDeleteFileRe
                                                 }}
                                                 disabled={!routeDefinition}
                                                 title={
-                                                    routeDefinition
-                                                        ? 'Insert a route parameter at the cursor'
-                                                        : 'This page has no route parameters'
+                                                    routeDefinition ? 'Insert a route parameter at the cursor' : 'This page has no route parameters'
                                                 }
                                             >
                                                 Insert Parameter
-                                            </Button>
+                                            </button>
                                         </div>
 
-                                        <TextInput
-                                            label="Label"
-                                            defaultValue={item.label}
+                                        <input
+                                            type="text"
+                                            className="form-control"
+                                            value={item.label ?? ''}
                                             onChange={(e) => updateItem(index, 'label', e.target.value)}
-                                            placeholder="e.g. Home or Category {perspective_categories:id}"
-                                            inputRef={(el: HTMLInputElement | null) => {
+                                            ref={(el) => {
                                                 labelRefs.current[index] = el;
                                             }}
                                             onSelect={() => rememberCaret(index)}
                                             onKeyUp={() => rememberCaret(index)}
                                             onClick={() => rememberCaret(index)}
                                             onBlur={() => rememberCaret(index)}
+                                            placeholder="e.g. Home or Category {perspective_categories:id}"
                                         />
                                     </div>
 
