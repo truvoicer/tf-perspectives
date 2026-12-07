@@ -3,13 +3,15 @@ import { useMemo, useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faShoePrints } from '@fortawesome/free-solid-svg-icons';
-import Layout from '../components/perspectives/layout';
-import { PerspectiveCard } from '../components/perspectives/perspective-card';
-import { Composer } from '../components/perspectives/composer';
-import { ComposerModal } from '../components/perspectives/composer-modal';
-import { ReportModal } from '../components/perspectives/report-modal';
+import {
+    Layout,
+    PerspectiveCard,
+    Composer,
+    ComposerModal,
+    ReportModal
+} from '@truvoicer/tf-perspectives-ui';
 import { useAuth } from '@truvoicer/tru-fetcher-core-ui';
-import type { Category, Perspective, PerspectiveNode } from '../types/perspectives';
+import type { Category, Perspective, PerspectiveNode } from '@truvoicer/tf-perspectives-ui/types';
 import { route } from 'ziggy-js';
 
 interface ThreadProps {

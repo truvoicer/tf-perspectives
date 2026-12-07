@@ -6,10 +6,12 @@ import {
     faShoePrints, faLayerGroup, faHeart, faBookmark,
     faChartLine, faArrowTrendUp, faPenFancy,
 } from '@fortawesome/free-solid-svg-icons';
-import Layout from '../components/perspectives/layout';
-import EmptyState from '../components/perspectives/empty-state';
-import { timeAgo } from '../lib/format';
-import type { Perspective } from '../types/perspectives';
+import {
+    Layout,
+    EmptyState,
+    Perspective,
+} from '@truvoicer/tf-perspectives';
+import { timeAgo } from '@truvoicer/tf-perspectives';
 
 interface DashboardProps {
     stats: {

@@ -3,12 +3,14 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { Row, Col, Card } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLayerGroup } from '@fortawesome/free-solid-svg-icons';
-import Layout from '../../components/perspectives/layout';
-import { categoryIcon } from '../../lib/icons';
-import type { Category } from '../../types/perspectives';
+import {
+    Layout,
+    BreadcrumbsBlock,
+} from '@truvoicer/tf-perspectives';
+import { categoryIcon } from '@truvoicer/tf-perspectives/lib';
+import type { Category } from '@truvoicer/tf-perspectives/types';
 import { route } from 'ziggy-js';
 import { useEffect } from 'react';
-import BreadcrumbsBlock from '../../components/perspectives/blocks/breadcrumbs-block';
 
 interface CategoriesIndexProps {
     categories: Category[];

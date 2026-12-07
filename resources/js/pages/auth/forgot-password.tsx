@@ -1,6 +1,6 @@
 import { useForm, usePage } from '@inertiajs/react';
 import { Button, Form } from 'react-bootstrap';
-import Layout from '../../components/perspectives/layout';
+import {Layout} from '@truvoicer/tf-perspectives';
 import { route } from 'ziggy-js';
 
 export default function ForgotPassword() {

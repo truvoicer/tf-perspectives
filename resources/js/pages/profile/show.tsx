@@ -1,19 +1,13 @@
 // packages/truvoicer/tf-perspectives/resources/js/pages/profile/show.tsx
-import { router } from '@inertiajs/react';
-import { Row, Col, Button, Tab, Nav, Badge } from 'react-bootstrap';
+import { faBookmark, faCalendarDays, faLayerGroup, faShoePrints, faUserCheck, faUserPlus } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-    faUserPlus, faUserCheck, faShoePrints, faLayerGroup,
-    faBookmark, faCalendarDays, faLocationDot,
-} from '@fortawesome/free-solid-svg-icons';
-import Layout from '../../components/perspectives/layout';
-import { PerspectiveCard } from '../../components/perspectives/perspective-card';
-import Pagination from '../../components/perspectives/pagination';
-import EmptyState from '../../components/perspectives/empty-state';
-import { initials } from '../../lib/format';
-import type { Paginator, Perspective, User } from '../../types/perspectives';
+import { router } from '@inertiajs/react';
+import { EmptyState, Layout, Pagination, PerspectiveCard } from '@truvoicer/tf-perspectives';
 import { useAuth } from '@truvoicer/tru-fetcher-core-ui';
+import { Button, Nav, Tab } from 'react-bootstrap';
 import { route } from 'ziggy-js';
+import { initials } from '@truvoicer/tf-perspectives/lib';
+import type { Paginator, Perspective, User } from '@truvoicer/tf-perspectives/types';
 
 interface ProfileShowProps {
     profile: User;
@@ -29,38 +23,37 @@ interface ProfileShowProps {
     };
 }
 
-export default function ProfileShow({
-    profile,
-    perspectives,
-    bookmarks,
-    tab,
-    stats,
-}: ProfileShowProps) {
+export default function ProfileShow({ profile, perspectives, bookmarks, tab, stats }: ProfileShowProps) {
     const { user } = useAuth();
     const isSelf = user?.id === profile.id;
 
     const switchTab = (next: string) => {
-
-        router.get(route('perspectives.profile', { user: profile.id }), { tab: next }, {
-            preserveScroll: true,
-            preserveState: true,
-        });
+        router.get(
+            route('perspectives.profile', { user: profile.id }),
+            { tab: next },
+            {
+                preserveScroll: true,
+                preserveState: true,
+            },
+        );
     };
 
     const toggleFollow = () => {
-        router.post(route('perspectives.profile.follow', { user: profile.id }), {}, {
-            preserveScroll: true,
-            preserveState: true,
-        });
+        router.post(
+            route('perspectives.profile.follow', { user: profile.id }),
+            {},
+            {
+                preserveScroll: true,
+                preserveState: true,
+            },
+        );
     };
 
     return (
         <Layout>
             <div className="tf-profile">
                 <div className="tf-profile-head">
-                    <div className="tf-profile-avatar">
-                        {initials(profile.full_name)}
-                    </div>
+                    <div className="tf-profile-avatar">{initials(profile.full_name)}</div>
                     <div className="tf-profile-info">
                         <h1>{profile.full_name}</h1>
                         <div className="tf-profile-meta">
@@ -99,14 +92,8 @@ export default function ProfileShow({
 
                     <div className="tf-profile-actions">
                         {!isSelf && (
-                            <Button
-                                variant={profile.is_following ? 'outline-secondary' : 'primary'}
-                                onClick={toggleFollow}
-                            >
-                                <FontAwesomeIcon
-                                    icon={profile.is_following ? faUserCheck : faUserPlus}
-                                    className="me-2"
-                                />
+                            <Button variant={profile.is_following ? 'outline-secondary' : 'primary'} onClick={toggleFollow}>
+                                <FontAwesomeIcon icon={profile.is_following ? faUserCheck : faUserPlus} className="me-2" />
                                 {profile.is_following ? 'Following' : 'Follow'}
                             </Button>
                         )}
@@ -142,26 +129,13 @@ export default function ProfileShow({
                     {perspectives.data.length === 0 ? (
                         <EmptyState
                             icon={faShoePrints}
-                            title={
-                                tab === 'bookmarks'
-                                    ? 'No bookmarks yet'
-                                    : 'No perspectives yet'
-                            }
-                            body={
-                                tab === 'bookmarks'
-                                    ? 'Save perspectives to revisit them from here.'
-                                    : undefined
-                            }
+                            title={tab === 'bookmarks' ? 'No bookmarks yet' : 'No perspectives yet'}
+                            body={tab === 'bookmarks' ? 'Save perspectives to revisit them from here.' : undefined}
                         />
                     ) : (
                         <div className="tf-feed">
                             {perspectives.data.map((p) => (
-                                <PerspectiveCard
-                                    key={p.id}
-                                    perspective={p}
-                                    canInteract={Boolean(user)}
-                                    truncate
-                                />
+                                <PerspectiveCard key={p.id} perspective={p} canInteract={Boolean(user)} truncate />
                             ))}
                         </div>
                     )}

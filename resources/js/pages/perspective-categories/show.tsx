@@ -2,12 +2,14 @@
 import { Link } from '@inertiajs/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
-import Layout from '../../components/perspectives/layout';
-import { PerspectiveCard } from '../../components/perspectives/perspective-card';
-import Pagination from '../../components/perspectives/pagination';
-import EmptyState from '../../components/perspectives/empty-state';
-import { categoryIcon } from '../../lib/icons';
-import type { Category, Paginator, Perspective } from '../../types/perspectives';
+import {
+    PerspectiveCard,
+    Layout,
+    Pagination,
+    EmptyState
+} from '@truvoicer/tf-perspectives';
+import { categoryIcon } from '@truvoicer/tf-perspectives/lib';
+import type { Category, Paginator, Perspective } from '@truvoicer/tf-perspectives/types';
 import { useAuth } from '@truvoicer/tru-fetcher-core-ui';
 import { route } from 'ziggy-js';
 

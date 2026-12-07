@@ -6,15 +6,17 @@ import { useAuth } from '@truvoicer/tru-fetcher-core-ui';
 import { useState } from 'react';
 import { Badge, Col, Nav, Row, Tab } from 'react-bootstrap';
 import { route } from 'ziggy-js';
-import EmptyState from '../components/perspectives/empty-state';
-import Layout from '../components/perspectives/layout';
-import Pagination from '../components/perspectives/pagination';
-import { PerspectiveCard } from '../components/perspectives/perspective-card';
-import { ReportModal } from '../components/perspectives/report-modal';
-import { categoryIcon } from '../lib/icons';
-import type { Category, Paginator, Perspective } from '../types/perspectives';
-import { ComposerModal } from '../components/perspectives/composer-modal';
-import FeaturedBlock from '../components/perspectives/blocks/featured-block';
+import {
+    EmptyState,
+    Layout,
+    Pagination,
+    PerspectiveCard,
+    ReportModal,
+    categoryIcon,
+    ComposerModal,
+    FeaturedBlock
+} from '@truvoicer/tf-perspectives';
+import type { Category, Paginator, Perspective } from '@truvoicer/tf-perspectives-ui/types';
 
 interface FeedProps {
     perspectives: Paginator<Perspective>;

@@ -3,9 +3,11 @@ import { Link, router } from '@inertiajs/react';
 import { Button } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell, faCheckDouble } from '@fortawesome/free-solid-svg-icons';
-import Layout from '../components/perspectives/layout';
-import EmptyState from '../components/perspectives/empty-state';
-import { timeAgo, initials } from '../lib/format';
+import {
+    Layout,
+    EmptyState
+} from '@truvoicer/tf-perspectives-ui';
+import { timeAgo, initials } from '@truvoicer/tf-perspectives-ui/lib';
 import { route } from 'ziggy-js';
 
 interface NotificationItem {

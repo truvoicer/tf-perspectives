@@ -7,7 +7,7 @@ import type { FormEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Col, Form, InputGroup, Row } from 'react-bootstrap';
 import { route } from 'ziggy-js';
-import Layout from '../components/perspectives/layout';
+import {Layout} from '@truvoicer/tf-perspectives';
 
 interface AuthProps {
     mode: 'login' | 'register';

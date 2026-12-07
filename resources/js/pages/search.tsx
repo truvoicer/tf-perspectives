@@ -5,11 +5,13 @@ import { router } from '@inertiajs/react';
 import { Row, Col, Form, Button, Badge, Card } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faFilter, faXmark } from '@fortawesome/free-solid-svg-icons';
-import Layout from '../components/perspectives/layout';
-import { PerspectiveCard } from '../components/perspectives/perspective-card';
-import Pagination from '../components/perspectives/pagination';
-import EmptyState from '../components/perspectives/empty-state';
-import type { Category, Paginator, Perspective } from '../types/perspectives';
+import {
+    Layout,
+    PerspectiveCard,
+    Pagination,
+    EmptyState
+} from '@truvoicer/tf-perspectives-ui';
+import type { Category, Paginator, Perspective } from '@truvoicer/tf-perspectives-ui/types';
 import { route } from 'ziggy-js';
 
 interface SearchProps {

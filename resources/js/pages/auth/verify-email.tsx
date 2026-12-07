@@ -1,6 +1,6 @@
 import { Link, useForm } from '@inertiajs/react';
 import { Button } from 'react-bootstrap';
-import Layout from '../../components/perspectives/layout';
+import {Layout} from '@truvoicer/tf-perspectives';
 import { route } from 'ziggy-js';
 
 export default function VerifyEmail({ status }: { status?: string }) {
