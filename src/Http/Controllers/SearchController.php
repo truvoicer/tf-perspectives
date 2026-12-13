@@ -26,7 +26,7 @@ class SearchController extends Controller
         $category = (string) $request->validated('category', '');
         $sort     = (string) $request->validated('sort', 'recent');
 
-        return Inertia::render('search', [
+        return Inertia::render(config('tf-perspectives.auth_views.search'), [
             'perspectives' => $this->perspectiveService->search(request()->user(), [
                 'q'        => $q,
                 'tag'      => $tag,

@@ -17,14 +17,14 @@ class PerspectiveCategoryController extends Controller
 
     public function index(): Response
     {
-        return Inertia::render('perspective-categories/index');
+        return Inertia::render(config('tf-perspectives.auth_views.categories.index'));
     }
 
     public function show(string $slug): Response
     {
         $category = PerspectiveCategory::where('slug', $slug)->firstOrFail();
 
-        return Inertia::render('perspective-categories/show', [
+        return Inertia::render(config('tf-perspectives.auth_views.categories.show'), [
             'category'     => $this->perspectiveService->transformPerspectiveCategory($category),
             'perspectives' => $this->perspectiveService->categoryPerspectives($category, request()->user()),
         ]);

@@ -31,7 +31,7 @@ class BookmarkController extends Controller
         $paginator = $query->paginate(12)->withQueryString()
             ->through(fn (Perspective $p) => $this->transform($p, $viewerId));
 
-        return Inertia::render('bookmarks', [
+        return Inertia::render(config('tf-perspectives.auth_views.bookmarks'), [
             'perspectives' => $paginator,
         ]);
     }

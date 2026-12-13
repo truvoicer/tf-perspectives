@@ -16,11 +16,12 @@ class PerspectivesThreadBlock extends PerspectivesBlock
     ) {}
     private function getPerspective(): ?Perspective
     {
-        $parameters = $this->getParameters();
-        $perspectives = $parameters['perspectives'] ?? null;
+        $perspectives = $this->findRouteByParameter('perspectives');
 
-        if ($perspectives) {
-            return Override::resolveClass(Perspective::class)::find((int) $perspectives);
+        if ($perspectives && !empty($perspectives['model'])) {
+            return $perspectives['model'];
+        } elseif (!empty($perspectives['id'])) {
+            return Override::resolveClass(Perspective::class)::find((int) $perspectives['id']);
         }
 
         return null;

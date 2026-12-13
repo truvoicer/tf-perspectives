@@ -31,7 +31,7 @@ class PerspectiveController extends Controller
         $search = $request->input('q', '');
         $tab = $request->input('tab', 'default');
 
-        return Inertia::render('feed', [
+        return Inertia::render(config('tf-perspectives.auth_views.feed'), [
             'perspectives' => $this->perspectiveService->setPaginate(true)->fetchPerspectives(
                 $request->user(),
                 $search ?? '',
@@ -47,7 +47,7 @@ class PerspectiveController extends Controller
     {
         $rootId   = $perspective->rootId();
 
-        return Inertia::render('thread', [
+        return Inertia::render(config('tf-perspectives.auth_views.thread'), [
             'rootId'       => $rootId,
             'maxDepth'     => Perspective::MAX_DEPTH,
             'perspectives' => $this->perspectiveService->getPerspectiveThread($perspective, $request->user()),
