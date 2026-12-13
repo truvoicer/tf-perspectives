@@ -116,7 +116,6 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
             ],
             'tf-perspectives-migrations'
         );
-        $this->bootMiddlewares();
 
         // Register view composers
         $this->registerViewComposers();
@@ -150,15 +149,6 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
         });
     }
 
-    public function bootMiddlewares(): void
-    {
-
-        /** @var Router $router */
-        // $router = $this->app['router'];
-
-        // $router->aliasMiddleware('inertia.tf-perspectives', HandleInertiaRequests::class);
-
-    }
 
 
     /**

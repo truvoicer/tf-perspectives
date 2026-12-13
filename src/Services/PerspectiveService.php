@@ -59,7 +59,8 @@ class PerspectiveService
 
     public function fetchPerspectives(?User $user, string $search = '', string $tab = 'default')
     {
-        $viewerId = $user?->id;
+
+        $viewerId = ($user)? $user?->id : null;
         $query = $this->fetchPerspectivesQuery($user, $search, $tab);
 
         if ($this->paginate) {
@@ -76,7 +77,7 @@ class PerspectiveService
 
     public function fetchPerspectivesQuery(?User $user, string $search = '', string $tab = 'default')
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
         $query = Perspective::query()
             ->whereNull('parent_id')
             ->when($search !== '', function (Builder $q) use ($search) {
@@ -109,7 +110,7 @@ class PerspectiveService
      */
     public function getFeaturedPerspectives(?User $user)
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
         $query = $this->getFeaturedQuery($user);
 
         if ($this->paginate) {
@@ -131,7 +132,7 @@ class PerspectiveService
      */
     public function getFeaturedQuery(?User $user): Builder
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
 
         $query = Perspective::query()
             ->whereNull('parent_id')
@@ -203,7 +204,7 @@ class PerspectiveService
 
     public function getPerspectiveThread(Perspective $perspective, ?User $user = null, ?array $filters = []): array
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
         $rootId   = $perspective->rootId();
 
         // Record a view of the root perspective the user opened.
@@ -326,7 +327,7 @@ class PerspectiveService
 
     public function search(?User $user, ?array $filters = [])
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
 
         $query = $this->searchQuery($user, $filters);
         if ($this->paginate) {
@@ -344,7 +345,7 @@ class PerspectiveService
 
     public function searchQuery(?User $user, ?array $filters = [])
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
 
         $q        = trim((string) ($filters['q'] ?? ''));
         $tag      = trim((string) ($filters['tag'] ?? ''));
@@ -433,7 +434,7 @@ class PerspectiveService
 
     public function categoryPerspectivesQuery(PerspectiveCategory $category, ?User $user = null)
     {
-        $viewerId = $user?->id;
+        $viewerId = ($user)? $user?->id : null;
 
         $query = Perspective::query()
             ->whereNull('parent_id')
