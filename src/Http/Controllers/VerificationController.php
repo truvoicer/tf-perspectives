@@ -28,7 +28,7 @@ class VerificationController extends Controller
 
     public function notice(Request $request)
     {
-        return inertia('@tf-perspectives::auth/verify-email');
+        return inertia('auth/verify-email');
     }
 
     public function send(Request $request)

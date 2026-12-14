@@ -18,14 +18,14 @@ return [
     */
 
     'auth_views' => [
-        'login' => '@tf-perspectives::auth',
-        'register' => '@tf-perspectives::auth',
-        'forgot_password' => '@tf-perspectives::auth/forgot-password',
-        'reset_password' => '@tf-perspectives::auth/reset-password',
-        'verify_email' => '@tf-perspectives::auth/verify-email',
+        'login' => 'auth',
+        'register' => 'auth',
+        'forgot_password' => 'auth/forgot-password',
+        'reset_password' => 'auth/reset-password',
+        'verify_email' => 'auth/verify-email',
         'bookmarks' => 'bookmarks',
         'dashboard' => 'dashboard',
-        'notifications' => '@tf-perspectives::notifications',
+        'notifications' => 'notifications',
         'categories.index' => 'perspective-categories/index',
         'categories.show' => 'perspective-categories/show',
         'feed' => 'feed',

@@ -31,27 +31,27 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
 
         Route::get('/login', function () {
             return inertia(
-                config('tf-perspectives.auth_views.login', '@tf-perspectives::auth'),
+                config('tf-perspectives.auth_views.login', 'auth'),
                 ['mode' => 'login'],
             );
         })->name('login');
 
         Route::get('/register', function () {
             return inertia(
-                config('tf-perspectives.auth_views.register', '@tf-perspectives::auth'),
+                config('tf-perspectives.auth_views.register', 'auth'),
                 ['mode' => 'register'],
             );
         })->name('register');
 
         Route::get('/forgot-password', function () {
             return inertia(
-                config('tf-perspectives.auth_views.forgot_password', '@tf-perspectives::auth/forgot-password'),
+                config('tf-perspectives.auth_views.forgot_password', 'auth/forgot-password'),
             );
         })->name('password.request');
 
         Route::get('/reset-password/{token}', function (string $token) {
             return inertia(
-                config('tf-perspectives.auth_views.reset_password', '@tf-perspectives::auth/reset-password'),
+                config('tf-perspectives.auth_views.reset_password', 'auth/reset-password'),
                 ['token' => $token],
             );
         })->name('password.reset');
@@ -61,7 +61,7 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/verify-email', function () {
             return inertia(
-                config('tf-perspectives.auth_views.verify_email', '@tf-perspectives::auth/verify-email'),
+                config('tf-perspectives.auth_views.verify_email', 'auth/verify-email'),
             );
         })->name('verification.notice');
 
@@ -73,7 +73,7 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
             ->middleware('throttle:6,1')
             ->name('verification.send');
 
-        Route::get('/account', fn () => inertia('@tf-perspectives::account'))->name('account');
+        Route::get('/account', fn () => inertia('account'))->name('account');
     });
 
     // ── Main app ────────────────────────────────────────────────────────

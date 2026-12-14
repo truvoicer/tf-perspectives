@@ -137,7 +137,7 @@ class PerspectiveService
             if (! $p instanceof Perspective) {
                 return [];
             }
-            $this->transform($p, $viewerId);
+            return $this->transform($p, $viewerId);
         });
     }
 
@@ -429,7 +429,7 @@ class PerspectiveService
     public function categoryPerspectives(PerspectiveCategory $category, ?User $user = null)
     {
 
-        $viewerId = $user->getId();
+        $viewerId = ($user) ? $user->getId() : null;
         $query = $this->categoryPerspectivesQuery($category, $user);
         if ($this->paginate) {
             $result = $this->page
