@@ -3,7 +3,6 @@
 namespace Truvoicer\TfPerspectives;
 
 use Illuminate\Auth\Notifications\ResetPassword;
-use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route as FacadesRoute;
@@ -38,7 +37,7 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
 
         // Merge package config
         $this->mergeConfigFrom(
-            __DIR__ . '/../config/tf-perspectives.php',
+            __DIR__.'/../config/tf-perspectives.php',
             'tf-perspectives'
         );
     }
@@ -73,7 +72,7 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
         $mainAppDisks = config('tf-perspectives.filesystems.disks', []);
 
         // Get existing disk configurations from the application
-        $packageConfig = require __DIR__ . '/../config/tf-perspectives.php';
+        $packageConfig = require __DIR__.'/../config/tf-perspectives.php';
         $packageDisks = (
             ! empty($packageConfig['filesystems']['disks']) &&
             is_array($packageConfig['filesystems']['disks'])
@@ -91,6 +90,7 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
         Gate::policy(PerspectiveShoe::class, PerspectiveShoePolicy::class);
         Gate::policy(ShoeDiscussion::class, ShoeDiscussionPolicy::class);
     }
+
     /**
      * Bootstrap any package services.
      */
@@ -105,14 +105,14 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
         $this->app['config']->set('tf-perspectives.path', $this->packagePath);
 
         $this->publishes([
-            __DIR__ . '/../config/tf-perspectives.php' => config_path(
+            __DIR__.'/../config/tf-perspectives.php' => config_path(
                 'tf-perspectives.php'
             ),
         ], 'tf-perspectives-config');
 
         $this->publishes(
             [
-                __DIR__ . '/Database/Migrations' => database_path('migrations'),
+                __DIR__.'/Database/Migrations' => database_path('migrations'),
             ],
             'tf-perspectives-migrations'
         );
@@ -145,11 +145,9 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
                 || str_contains(request()->headers->get('referer', ''), '/perspectives');
             $path = $isPerspectives ? 'perspectives/reset-password' : 'reset-password';
 
-            return url($path . '/' . $token . '?email=' . urlencode($notifiable->getEmailForPasswordReset()));
+            return url($path.'/'.$token.'?email='.urlencode($notifiable->getEmailForPasswordReset()));
         });
     }
-
-
 
     /**
      * Boot broadcasting channels
@@ -204,13 +202,13 @@ class TfPerspectivesServiceProvider extends PackageServiceProvider
         if (config('tf-perspectives.load_web_routes', true)) {
             FacadesRoute::middleware('web')
                 ->group(function () {
-                    $this->loadRoutesFrom(__DIR__ . '/../routes/web.php');
+                    $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
                 });
             if (config('tf-perspectives.load_api_routes', true)) {
                 FacadesRoute::prefix('api')
                     ->middleware('api')
                     ->group(function () {
-                        $this->loadRoutesFrom(__DIR__ . '/../routes/api.php');
+                        $this->loadRoutesFrom(__DIR__.'/../routes/api.php');
                     });
             }
         }

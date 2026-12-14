@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/DatabaseSeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;

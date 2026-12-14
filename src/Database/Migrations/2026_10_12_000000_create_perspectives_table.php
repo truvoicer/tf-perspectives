@@ -1,4 +1,5 @@
 <?php
+
 // database/migrations/2024_01_01_000000_create_perspectives_table.php
 
 use Illuminate\Database\Migrations\Migration;
@@ -13,9 +14,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('parent_id')->nullable()
-                  ->constrained('perspectives')->cascadeOnDelete();
+                ->constrained('perspectives')->cascadeOnDelete();
             $table->foreignId('root_id')->nullable()
-                  ->constrained('perspectives')->cascadeOnDelete();
+                ->constrained('perspectives')->cascadeOnDelete();
 
             $table->string('voice', 120)->nullable(); // "As a night-shift nurse"
             $table->text('body');                     // what the world looks like from here

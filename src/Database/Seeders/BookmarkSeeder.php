@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/BookmarkSeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;
@@ -21,7 +22,9 @@ class BookmarkSeeder extends Seeder
                 $count = rand(6, 15);
             }
 
-            if ($count === 0) continue;
+            if ($count === 0) {
+                continue;
+            }
 
             foreach (collect($perspectives)->shuffle()->take($count) as $perspectiveId) {
                 Bookmark::firstOrCreate([

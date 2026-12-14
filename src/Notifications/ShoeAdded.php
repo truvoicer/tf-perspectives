@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Notifications/ShoeAdded.php
 
 namespace Truvoicer\TfPerspectives\Notifications;
@@ -21,18 +22,18 @@ class ShoeAdded extends Notification
     public function toArray($notifiable): array
     {
         $actor = $this->shoe->author;
-        $actorName = $actor?->display_name ?? 'Someone';
+        $actorName = $actor->display_name;
 
         return [
-            'kind'                => 'shoe',
-            'actor'               => $actor ? [
-                'id'     => $actor->id,
-                'name'   => $actorName,
+            'kind' => 'shoe',
+            'actor' => [
+                'id' => $actor->id,
+                'name' => $actorName,
                 'handle' => $actor->handle ?? 'user-'.$actor->id,
-            ] : null,
-            'perspective_id'      => $this->shoe->perspective_id,
+            ],
+            'perspective_id' => $this->shoe->perspective_id,
             'perspective_excerpt' => mb_substr($this->shoe->body, 0, 120),
-            'message'             => "{$actorName} stepped into your shoes.",
+            'message' => "{$actorName} stepped into your shoes.",
         ];
     }
 }

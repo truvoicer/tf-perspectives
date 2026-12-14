@@ -11,8 +11,8 @@ use Orchestra\Testbench\TestCase as Orchestra;
 use Truvoicer\TfDbReadCore\Models\Role;
 use Truvoicer\TfDbReadCore\Models\User as TfUser;
 use Truvoicer\TfDbReadCore\Services\Auth\AuthService;
-use Truvoicer\TfPerspectives\Database\Seeders\PermissionSeeder;
-use Truvoicer\TfPerspectives\Database\Seeders\RoleSeeder;
+use Truvoicer\TruFetcherCore\Database\Seeders\PermissionSeeder;
+use Truvoicer\TruFetcherCore\Database\Seeders\RoleSeeder;
 use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Tests\Doubles\TestUser;
 use Truvoicer\TfPerspectives\TfPerspectivesServiceProvider;
@@ -156,11 +156,23 @@ abstract class TestCase extends Orchestra
     protected function runMigrations(): void
     {
         // Run migrations for your package on sqlite
+        $truFetcherCorePackageMigrationsPath = realpath(__DIR__.'/../vendor/truvoicer/tru-fetcher-core/src/Database/Migrations');
+
+        if ($truFetcherCorePackageMigrationsPath && file_exists($truFetcherCorePackageMigrationsPath)) {
+            // $this->loadMigrationsFrom($packageMigrationsPath);
+            $this->artisan('migrate:fresh', [
+                '--database' => 'mysql',
+                '--path' => $truFetcherCorePackageMigrationsPath,
+                '--realpath' => true, // This tells Laravel to treat the path as absolute
+                '--force' => true,
+            ]);
+        }
+        // Run migrations for your package on sqlite
         $packageMigrationsPath = realpath(__DIR__.'/../src/Database/Migrations');
 
         if ($packageMigrationsPath && file_exists($packageMigrationsPath)) {
             // $this->loadMigrationsFrom($packageMigrationsPath);
-            $this->artisan('migrate:fresh', [
+            $this->artisan('migrate', [
                 '--database' => 'mysql',
                 '--path' => $packageMigrationsPath,
                 '--realpath' => true, // This tells Laravel to treat the path as absolute

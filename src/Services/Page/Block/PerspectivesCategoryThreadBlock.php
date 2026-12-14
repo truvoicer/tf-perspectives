@@ -3,10 +3,8 @@
 namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Inertia\Inertia;
-use Truvoicer\TfPerspectives\Models\Perspective;
-use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
+use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
-use Truvoicer\TruFetcherCore\Contracts\Override;
 use Truvoicer\TruFetcherCore\Models\Page;
 use Truvoicer\TruFetcherCore\Models\PageColumnBlock;
 
@@ -25,17 +23,19 @@ class PerspectivesCategoryThreadBlock extends PerspectivesBlock
             'perspective_categories',
             $this->fillRouteParameterModels(['perspective_categories'])
         );
-        $category = !empty($categoryRoute['model']) ? $categoryRoute['model'] : null;
+        $category = ! empty($categoryRoute['model']) ? $categoryRoute['model'] : null;
+        /** @var User|null $user */
+        $user = $this->getUser();
+
         return [
             'user' => Inertia::optional(
-                function () {
-                    $user = $this->getUser();
+                function () use ($user) {
 
                     return $user ? $this->userResource::make($user) : null;
                 }
             ),
-            'category'     => $this->perspectiveService->transformPerspectiveCategory($category),
-            'perspectives' => $this->perspectiveService->categoryPerspectives($category, $this->getUser()),
+            'category' => $this->perspectiveService->transformPerspectiveCategory($category),
+            'perspectives' => $this->perspectiveService->categoryPerspectives($category, $user),
             ...$this->buildPermalinks($data),
         ];
     }
@@ -44,15 +44,15 @@ class PerspectivesCategoryThreadBlock extends PerspectivesBlock
         PageColumnBlock $block,
         Page $page,
     ): array {
+        /** @var User|null $user */
         $user = $this->getUser();
         $data = $block->getData();
-
-        $data = $block->getData();
         $category = $this->getPerspectiveCategory();
+
         return [
             'user' => $user ? $this->userResource::make($user) : null,
-            'category'     => $this->perspectiveService->transformPerspectiveCategory($category),
-            'perspectives' => $this->perspectiveService->categoryPerspectives($category, $this->getUser()),
+            'category' => $this->perspectiveService->transformPerspectiveCategory($category),
+            'perspectives' => $this->perspectiveService->categoryPerspectives($category, $user),
             ...$this->buildPermalinks($data),
         ];
     }

@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/PerspectiveSeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;
@@ -13,6 +14,7 @@ use Truvoicer\TfPerspectives\Models\User;
 class PerspectiveSeeder extends Seeder
 {
     private array $users;
+
     private array $categoriesBySlug;
 
     public function run(): void
@@ -33,14 +35,14 @@ class PerspectiveSeeder extends Seeder
         $category = $this->categoriesBySlug[$data['category'] ?? ''] ?? null;
 
         $perspective = Perspective::create([
-            'user_id'                 => $user->id,
+            'user_id' => $user->id,
             'perspective_category_id' => $category?->id,
-            'voice'                   => $data['voice'] ?? null,
-            'body'                    => $data['body'],
-            'mood'                    => $data['mood'] ?? null,
-            'is_anonymous'            => $data['anonymous'] ?? false,
-            'is_featured'             => $data['featured'] ?? false,
-            'depth'                   => 0,
+            'voice' => $data['voice'] ?? null,
+            'body' => $data['body'],
+            'mood' => $data['mood'] ?? null,
+            'is_anonymous' => $data['anonymous'] ?? false,
+            'is_featured' => $data['featured'] ?? false,
+            'depth' => 0,
         ]);
 
         $this->syncTags($perspective, $data['tags'] ?? []);
@@ -48,7 +50,9 @@ class PerspectiveSeeder extends Seeder
 
     private function syncTags(Perspective $perspective, array $tags): void
     {
-        if (empty($tags)) return;
+        if (empty($tags)) {
+            return;
+        }
 
         $ids = collect($tags)
             ->map(fn (string $name) => Tag::firstOrCreate(['name' => Str::slug($name)])->id)

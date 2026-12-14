@@ -14,18 +14,20 @@ class PerspectivesThreadBlock extends PerspectivesBlock
     public function __construct(
         protected PerspectiveService $perspectiveService
     ) {}
+
     private function getPerspective(): ?Perspective
     {
         $perspectives = $this->findRouteByParameter('perspectives');
 
-        if ($perspectives && !empty($perspectives['model'])) {
+        if ($perspectives && ! empty($perspectives['model'])) {
             return $perspectives['model'];
-        } elseif (!empty($perspectives['id'])) {
+        } elseif (! empty($perspectives['id'])) {
             return Override::resolveClass(Perspective::class)::find((int) $perspectives['id']);
         }
 
         return null;
     }
+
     public function inertiaDependencies(
         PageColumnBlock $block,
         Page $page,
@@ -35,8 +37,8 @@ class PerspectivesThreadBlock extends PerspectivesBlock
         $data = $block->getData();
 
         return [
-            'rootId'       => $perspective?->rootId(),
-            'maxDepth'     => Perspective::MAX_DEPTH,
+            'rootId' => $perspective?->rootId(),
+            'maxDepth' => Perspective::MAX_DEPTH,
             'perspectives' => $this->perspectiveService->getPerspectiveThread($perspective, $this->getUser()),
             'user' => Inertia::optional(
                 function () {
@@ -58,9 +60,10 @@ class PerspectivesThreadBlock extends PerspectivesBlock
         $data = $block->getData();
         $parameters = $this->getParameters();
         $perspective = $this->getPerspective();
+
         return [
-            'rootId'       => $perspective?->rootId(),
-            'maxDepth'     => Perspective::MAX_DEPTH,
+            'rootId' => $perspective?->rootId(),
+            'maxDepth' => Perspective::MAX_DEPTH,
             'perspectives' => $this->perspectiveService->getPerspectiveThread($perspective, $this->getUser()),
             'user' => $user ? $this->userResource::make($user) : null,
             'perspective' => $perspective,

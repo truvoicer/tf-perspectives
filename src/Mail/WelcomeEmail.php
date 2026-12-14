@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Mail/WelcomeEmail.php
 
 namespace Truvoicer\TfPerspectives\Mail;
@@ -24,11 +25,14 @@ class WelcomeEmail extends Mailable
 
     public function content(): Content
     {
+        /** @var view-string $view */
+        $view = 'tf-perspectives::emails.welcome';
+
         return new Content(
-            view: 'tf-perspectives::emails.welcome',
+            view: $view,
             with: [
                 'name' => $this->user->first_name ?: $this->user->display_name,
-                'url'  => route('perspectives.index'),
+                'url' => route('perspectives.index'),
             ],
         );
     }

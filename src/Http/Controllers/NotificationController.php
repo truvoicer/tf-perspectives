@@ -1,50 +1,60 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/NotificationController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Inertia\Inertia;
-use Inertia\Response;
-use Truvoicer\TfPerspectives\Services\CategoryService;
+use Truvoicer\TfPerspectives\Models\User;
 
 class NotificationController extends Controller
 {
     public function index(Request $request)
     {
+        /** @var User|null $user */
         $user = $request->user();
 
         $paginator = $user->notifications()
             ->latest()
             ->paginate(20)
             ->through(function ($n) {
+                $createdAt = data_get($n, 'created_at');
+                $readAt = data_get($n, 'read_at');
+                $data = (array) data_get($n, 'data', []);
+
                 return [
-                    'id'             => $n->id,
-                    'type'           => $n->data['kind'] ?? 'notification',
-                    'actor'          => $n->data['actor'] ?? null,
-                    'message'        => $n->data['message'] ?? 'New activity',
-                    'perspective_id' => $n->data['perspective_id'] ?? 0,
-                    'created_at'     => $n->created_at->toIso8601String(),
-                    'read_at'        => $n->read_at?->toIso8601String(),
+                    'id' => data_get($n, 'id'),
+                    'type' => $data['kind'] ?? 'notification',
+                    'actor' => $data['actor'] ?? null,
+                    'message' => $data['message'] ?? 'New activity',
+                    'perspective_id' => $data['perspective_id'] ?? 0,
+                    'created_at' => $createdAt ? Carbon::parse($createdAt)->toIso8601String() : null,
+                    'read_at' => $readAt ? Carbon::parse($readAt)->toIso8601String() : null,
                 ];
             });
 
-        return \Inertia\Inertia::render(config('tf-perspectives.auth_views.notifications'), [
+        return Inertia::render(config('tf-perspectives.auth_views.notifications'), [
             'notifications' => $paginator,
         ]);
     }
 
     public function readAll(Request $request)
     {
-        $request->user()->unreadNotifications->markAsRead();
+        /** @var User|null $user */
+        $user = $request->user();
+        $user->unreadNotifications->markAsRead();
 
         return redirect()->back();
     }
 
     public function read(Request $request, string $id)
     {
-        $request->user()
-            ->notifications()
+        /** @var User|null $user */
+        $user = $request->user();
+
+        $user->notifications()
             ->where('id', $id)
             ->first()
             ?->markAsRead();

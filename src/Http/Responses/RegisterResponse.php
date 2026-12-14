@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Responses/RegisterResponse.php
 
 namespace Truvoicer\TfPerspectives\Http\Responses;
@@ -12,6 +13,7 @@ class RegisterResponse extends ResponsesRegisterResponse
     {
         return FortifyBindings::resolveResponseByRequestContext($this->responseMapping($request), $request);
     }
+
     public function responseMapping($request)
     {
         return [

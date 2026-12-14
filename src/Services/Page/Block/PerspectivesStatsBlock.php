@@ -25,6 +25,7 @@ class PerspectivesStatsBlock extends PerspectivesBlock
             $validated = $this->validator->validated();
         }
         $data = $block->getData();
+
         return [
             'user' => Inertia::optional(
                 function () {
@@ -35,8 +36,8 @@ class PerspectivesStatsBlock extends PerspectivesBlock
             ),
             'stats' => $this->perspectiveService
                 ->setPaginate(true)
-                ->setPage((!empty($validated['stats_page']) ? (int)$validated['stats_page'] : 1))
-                ->setPerPage((!empty($validated['stats_per_page']) ? (int)$validated['stats_per_page'] : self::DEFAULT_PER_PAGE))
+                ->setPage((! empty($validated['stats_page']) ? (int) $validated['stats_page'] : 1))
+                ->setPerPage((! empty($validated['stats_per_page']) ? (int) $validated['stats_per_page'] : self::DEFAULT_PER_PAGE))
                 ->getPerspectiveStats(),
             ...$this->buildPermalinks($data),
         ];
@@ -52,12 +53,13 @@ class PerspectivesStatsBlock extends PerspectivesBlock
             $validated = $this->validator->validated();
         }
         $data = $block->getData();
+
         return [
             'user' => $user ? $this->userResource::make($user) : null,
-            'stats'        => $this->perspectiveService
+            'stats' => $this->perspectiveService
                 ->setPaginate(true)
-                ->setPage((!empty($validated['stats_page']) ? (int)$validated['stats_page'] : 1))
-                ->setPerPage((!empty($validated['stats_per_page']) ? (int)$validated['stats_per_page'] : self::DEFAULT_PER_PAGE))
+                ->setPage((! empty($validated['stats_page']) ? (int) $validated['stats_page'] : 1))
+                ->setPerPage((! empty($validated['stats_per_page']) ? (int) $validated['stats_per_page'] : self::DEFAULT_PER_PAGE))
                 ->getPerspectiveStats(),
             ...$this->buildPermalinks($data),
         ];

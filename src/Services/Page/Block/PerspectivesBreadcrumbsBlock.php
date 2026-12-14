@@ -3,10 +3,7 @@
 namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Inertia\Inertia;
-use Truvoicer\TfPerspectives\Models\Perspective;
-use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
-use Truvoicer\TruFetcherCore\Contracts\Override;
 use Truvoicer\TruFetcherCore\Helpers\Model\ModelHelpers;
 use Truvoicer\TruFetcherCore\Models\Page;
 use Truvoicer\TruFetcherCore\Models\PageColumnBlock;
@@ -16,8 +13,6 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
     public function __construct(
         protected PerspectiveService $perspectiveService
     ) {}
-
-
 
     private function replacePlaceholders(string $label, array $placeholders): ?string
     {
@@ -32,21 +27,21 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
             function (array $matches) use ($placeholders) {
                 [, $table, $breadcrumbParamColumn] = $matches;
                 $parametersColumn = null;
-                if (!isset($placeholders['column']) || $placeholders['column'] !== $breadcrumbParamColumn) {
+                if (! isset($placeholders['column']) || $placeholders['column'] !== $breadcrumbParamColumn) {
                     $parametersColumn = $placeholders['column'];
                 }
 
                 $value = null;
-                if (!empty($placeholders['value']) && $placeholders['model_name'] === $table) {
+                if (! empty($placeholders['value']) && $placeholders['model_name'] === $table) {
                     $value = $placeholders['value'];
                 }
 
-                // Empty value (null / '') — leave the placeholder so the caller can see it.
-                if ($value === null || $value === '') {
+                // Empty value (null) — leave the placeholder so the caller can see it.
+                if ($value === null) {
                     return $matches[0];
                 }
 
-                if (!empty($placeholders['model']) && is_object($placeholders['model'])) {
+                if (! empty($placeholders['model']) && is_object($placeholders['model'])) {
                     $record = $placeholders['model'];
                 } else {
 
@@ -58,7 +53,7 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
                     }
 
                     // Guard against invalid column names making it into the query.
-                    if (!preg_match('/^[a-zA-Z0-9_]+$/', $breadcrumbParamColumn)) {
+                    if (! preg_match('/^[a-zA-Z0-9_]+$/', $breadcrumbParamColumn)) {
                         return $matches[0];
                     }
 
@@ -68,6 +63,7 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
                             ->first();
                     } catch (\Throwable $e) {
                         report($e);
+
                         return $matches[0];
                     }
                 }
@@ -87,9 +83,10 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
             $label,
         );
     }
+
     private function parseItems(array $data): array
     {
-        if (empty($data['items']) || !is_array($data['items'])) {
+        if (empty($data['items']) || ! is_array($data['items'])) {
             return [];
         }
 
@@ -97,7 +94,7 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
         $pageIds = collect($data['items'])
             ->pluck('page_id')
             ->filter()
-            ->map(fn($id) => (int) $id)
+            ->map(fn ($id) => (int) $id)
             ->unique()
             ->values();
 
@@ -110,20 +107,21 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
 
         return array_map(
             function ($item) use ($parameters, $pages) {
-                $href = !empty($item['page_id'])
+                $href = ! empty($item['page_id'])
                     ? $pages->get((int) $item['page_id'])?->getPermalink()
                     : $item['href'] ?? '';
                 if ($item['label'] === 'Feed' || $item['label'] === 'Categories') {
                     return [
-                        'label' => (!empty($item['label'])) ? $item['label'] : '',
-                        'href'  => $href ? $href : null,
-                        'icon'  => $item['icon'] ?? null,
+                        'label' => (! empty($item['label'])) ? $item['label'] : '',
+                        'href' => $href ? $href : null,
+                        'icon' => $item['icon'] ?? null,
                     ];
                 }
+
                 return [
-                    'label' => (!empty($item['label'])) ? $this->replacePlaceholders($item['label'], $parameters) : '',
-                    'href'  => $this->replacePlaceholders($href ?? '', $parameters) ?? null,
-                    'icon'  => $item['icon'] ?? null,
+                    'label' => (! empty($item['label'])) ? $this->replacePlaceholders($item['label'], $parameters) : '',
+                    'href' => $this->replacePlaceholders($href ?? '', $parameters) ?? null,
+                    'icon' => $item['icon'] ?? null,
                 ];
             },
             $data['items']
@@ -158,7 +156,7 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
         $data = $block->getData();
 
         return [
-            'user'  => $user ? $this->userResource::make($user) : null,
+            'user' => $user ? $this->userResource::make($user) : null,
             'items' => $this->parseItems($data),
             ...$this->buildPermalinks($data),
         ];

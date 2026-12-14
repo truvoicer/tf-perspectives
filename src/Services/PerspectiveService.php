@@ -2,7 +2,6 @@
 
 namespace Truvoicer\TfPerspectives\Services;
 
-
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -11,56 +10,65 @@ use Truvoicer\TfPerspectives\Http\Controllers\Concerns\TransformsPerspectives;
 use Truvoicer\TfPerspectives\Http\Controllers\Concerns\TransformsShoes;
 use Truvoicer\TfPerspectives\Models\Perspective;
 use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
+use Truvoicer\TfPerspectives\Models\PerspectiveView;
 use Truvoicer\TfPerspectives\Models\ShoeDiscussion;
 use Truvoicer\TfPerspectives\Models\Tag;
 use Truvoicer\TfPerspectives\Models\User;
+use Truvoicer\TruFetcherCore\Contracts\User\UserInterface;
 
 class PerspectiveService
 {
-
     use TransformsPerspectives;
     use TransformsShoes;
 
     private bool $paginate = true;
+
     private int $perPage = 12;
+
     private ?int $limit = null;
+
     private int $statsStep = 1;
+
     private ?int $page = null;
 
     public function setPage(int $page): self
     {
         $this->page = max(1, $page);
+
         return $this;
     }
 
     public function setStatsStep(int $step): self
     {
         $this->statsStep = max(1, $step);
+
         return $this;
     }
 
     public function setPerPage(int $perPage): self
     {
         $this->perPage = $perPage;
+
         return $this;
     }
 
     public function setPaginate(bool $paginate): self
     {
         $this->paginate = $paginate;
+
         return $this;
     }
 
     public function setLimit(int $limit): self
     {
         $this->limit = $limit;
+
         return $this;
     }
 
     public function fetchPerspectives(?User $user, string $search = '', string $tab = 'default')
     {
-
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
         $query = $this->fetchPerspectivesQuery($user, $search, $tab);
 
         if ($this->paginate) {
@@ -72,12 +80,13 @@ class PerspectiveService
                 ? $query->limit($this->limit)->get()
                 : $query->get();
         }
-        return $result->through(fn(Perspective $p) => $this->transform($p, $viewerId));
+
+        return $result->through(fn (Perspective $p) => $this->transform($p, $viewerId));
     }
 
     public function fetchPerspectivesQuery(?User $user, string $search = '', string $tab = 'default')
     {
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
         $query = Perspective::query()
             ->whereNull('parent_id')
             ->when($search !== '', function (Builder $q) use ($search) {
@@ -88,9 +97,9 @@ class PerspectiveService
             });
 
         match ($tab) {
-            'trending'  => $query->withCount('reactions')->orderByDesc('reactions_count')
+            'trending' => $query->withCount('reactions')->orderByDesc('reactions_count')
                 ->orderByDesc('id'),
-            'featured'  => $query->where('is_featured', true)->latest('id'),
+            'featured' => $query->where('is_featured', true)->latest('id'),
             'following' => $viewerId
                 ? $query->whereIn('user_id', function ($sub) use ($viewerId) {
                     $sub->select('followed_id')
@@ -98,10 +107,11 @@ class PerspectiveService
                         ->where('follower_id', $viewerId);
                 })->latest('id')
                 : $query->whereRaw('1 = 0'),
-            default     => $query->latest('id'),
+            default => $query->latest('id'),
         };
 
         $this->withCardRelations($query, $viewerId);
+
         return $query;
     }
 
@@ -110,7 +120,7 @@ class PerspectiveService
      */
     public function getFeaturedPerspectives(?User $user)
     {
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
         $query = $this->getFeaturedQuery($user);
 
         if ($this->paginate) {
@@ -123,8 +133,12 @@ class PerspectiveService
                 : $query->get();
         }
 
-
-        return $result->through(fn(Perspective $p) => $this->transform($p, $viewerId));
+        return $result->through(function ($p) use ($viewerId) {
+            if (! $p instanceof Perspective) {
+                return [];
+            }
+            $this->transform($p, $viewerId);
+        });
     }
 
     /**
@@ -132,12 +146,12 @@ class PerspectiveService
      */
     public function getFeaturedQuery(?User $user): Builder
     {
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
 
         $query = Perspective::query()
             ->whereNull('parent_id')
             ->where('is_featured', true)
-            ->when($viewerId, fn($q) => $q->where('user_id', '!=', $viewerId))
+            ->when($viewerId, fn ($q) => $q->where('user_id', '!=', $viewerId))
             ->withCount('reactions')
             ->orderByDesc('reactions_count')
             ->orderByDesc('id'); // secondary sort for stability
@@ -146,9 +160,7 @@ class PerspectiveService
 
         return $query;
     }
-    /**
-     * @return LengthAwarePaginator
-     */
+
     public function getPerspectiveStats(?array $filters = null): LengthAwarePaginator
     {
         // 1. Build the flat array of stat objects
@@ -156,28 +168,28 @@ class PerspectiveService
 
         if (! $filters || array_key_exists('total_perspectives', $filters)) {
             $allStats[] = [
-                'key'   => 'total_perspectives',
+                'key' => 'total_perspectives',
                 'value' => Perspective::count(),
                 'affix' => 'perspectives',
             ];
         }
         if (! $filters || array_key_exists('total_branches', $filters)) {
             $allStats[] = [
-                'key'   => 'total_branches',
+                'key' => 'total_branches',
                 'value' => Perspective::whereNotNull('parent_id')->count(),
                 'affix' => 'branches',
             ];
         }
         if (! $filters || array_key_exists('total_voices', $filters)) {
             $allStats[] = [
-                'key'   => 'total_voices',
+                'key' => 'total_voices',
                 'value' => Perspective::distinct('user_id')->count('user_id'),
                 'affix' => 'voices',
             ];
         }
         if (! $filters || array_key_exists('today', $filters)) {
             $allStats[] = [
-                'key'   => 'today',
+                'key' => 'today',
                 'value' => Perspective::where('created_at', '>=', now()->startOfDay())->count(),
                 'affix' => 'today',
             ];
@@ -202,13 +214,13 @@ class PerspectiveService
         );
     }
 
-    public function getPerspectiveThread(Perspective $perspective, ?User $user = null, ?array $filters = []): array
+    public function getPerspectiveThread(Perspective $perspective, ?UserInterface $user = null, ?array $filters = []): array
     {
-        $viewerId = ($user)? $user?->id : null;
-        $rootId   = $perspective->rootId();
+        $viewerId = ($user) ? $user->getId() : null;
+        $rootId = $perspective->rootId();
 
         // Record a view of the root perspective the user opened.
-        \Truvoicer\TfPerspectives\Models\PerspectiveView::record(
+        PerspectiveView::record(
             $perspective,
             $user,
         );
@@ -227,16 +239,15 @@ class PerspectiveService
         //    We don't load shoes on every branch — a branch is already a
         //    view, and shoes attach to the perspective (the root).
         $query->with([
-            'shoes' => function ($q) use ($viewerId) {
+            'shoes' => function ($q) {
                 // Ranked order: view-changers first, then most-reacted.
-                $q->with('author:id,first_name,last_name,display_name')
-                    ->ranked()
-                    ->with([
-                        'discussions' => function ($dq) {
-                            $dq->with('author:id,first_name,last_name,display_name')
-                                ->oldest('id');
-                        },
-                    ]);
+                $q->with([
+                    'author:id,first_name,last_name,display_name',
+                    'discussions' => function ($dq) {
+                        $dq->with('author:id,first_name,last_name,display_name')
+                            ->oldest('id');
+                    },
+                ]);
             },
         ]);
 
@@ -254,7 +265,7 @@ class PerspectiveService
                 // Only the root perspective carries its shoes.
                 if ($p->id === $rootId && $p->relationLoaded('shoes')) {
                     $transformed['shoes'] = $p->shoes
-                        ->map(fn($shoe) => $this->transformShoeWithDiscussions($shoe, $viewerId))
+                        ->map(fn ($shoe) => $this->transformShoeWithDiscussions($shoe, $viewerId))
                         ->values()
                         ->all();
                     $transformed['shoes_count'] = $p->shoes->count();
@@ -324,10 +335,9 @@ class PerspectiveService
         return $tree;
     }
 
-
     public function search(?User $user, ?array $filters = [])
     {
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
 
         $query = $this->searchQuery($user, $filters);
         if ($this->paginate) {
@@ -340,18 +350,18 @@ class PerspectiveService
                 : $query->get();
         }
 
-        return $result->through(fn(Perspective $p) => $this->transform($p, $viewerId));
+        return $result->through(fn (Perspective $p) => $this->transform($p, $viewerId));
     }
 
     public function searchQuery(?User $user, ?array $filters = [])
     {
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
 
-        $q        = trim((string) ($filters['q'] ?? ''));
-        $tag      = trim((string) ($filters['tag'] ?? ''));
-        $mood     = (string) ($filters['mood'] ?? '');
+        $q = trim((string) ($filters['q'] ?? ''));
+        $tag = trim((string) ($filters['tag'] ?? ''));
+        $mood = (string) ($filters['mood'] ?? '');
         $category = (string) ($filters['category'] ?? '');
-        $sort     = (string) ($filters['sort'] ?? 'recent');
+        $sort = (string) ($filters['sort'] ?? 'recent');
 
         $query = Perspective::query()->whereNull('parent_id');
 
@@ -361,16 +371,16 @@ class PerspectiveService
                     ->orWhere('voice', 'like', "%{$q}%")
                     ->orWhereHas(
                         'author',
-                        fn(Builder $a) => $a->where('first_name', 'like', "%{$q}%")
+                        fn (Builder $a) => $a->where('first_name', 'like', "%{$q}%")
                             ->orWhere('last_name', 'like', "%{$q}%")
                             ->orWhere('display_name', 'like', "%{$q}%")
                     )
-                    ->orWhereHas('tags', fn(Builder $t) => $t->where('name', 'like', "%{$q}%"));
+                    ->orWhereHas('tags', fn (Builder $t) => $t->where('name', 'like', "%{$q}%"));
             });
         }
 
         if ($tag !== '') {
-            $query->whereHas('tags', fn(Builder $t) => $t->where('name', $tag));
+            $query->whereHas('tags', fn (Builder $t) => $t->where('name', $tag));
         }
 
         if ($mood !== '') {
@@ -378,16 +388,17 @@ class PerspectiveService
         }
 
         if ($category !== '') {
-            $query->whereHas('category', fn(Builder $c) => $c->where('slug', $category));
+            $query->whereHas('category', fn (Builder $c) => $c->where('slug', $category));
         }
 
         match ($sort) {
-            'popular'  => $query->withCount('reactions')->orderByDesc('reactions_count')->orderByDesc('id'),
+            'popular' => $query->withCount('reactions')->orderByDesc('reactions_count')->orderByDesc('id'),
             'branched' => $query->withCount('children')->orderByDesc('children_count')->orderByDesc('id'),
-            default    => $query->latest('id'),
+            default => $query->latest('id'),
         };
 
         $this->withCardRelations($query, $viewerId);
+
         return $query;
     }
 
@@ -415,9 +426,10 @@ class PerspectiveService
             ->limit(12);
     }
 
-    public function categoryPerspectives(PerspectiveCategory $category, ?User $user = null) {
+    public function categoryPerspectives(PerspectiveCategory $category, ?User $user = null)
+    {
 
-        $viewerId = $user?->id;
+        $viewerId = $user->getId();
         $query = $this->categoryPerspectivesQuery($category, $user);
         if ($this->paginate) {
             $result = $this->page
@@ -434,7 +446,7 @@ class PerspectiveService
 
     public function categoryPerspectivesQuery(PerspectiveCategory $category, ?User $user = null)
     {
-        $viewerId = ($user)? $user?->id : null;
+        $viewerId = ($user) ? $user->getId() : null;
 
         $query = Perspective::query()
             ->whereNull('parent_id')
@@ -442,6 +454,7 @@ class PerspectiveService
             ->latest('id');
 
         $this->withCardRelations($query, $viewerId);
+
         return $query;
     }
 }

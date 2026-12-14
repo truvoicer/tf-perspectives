@@ -3,6 +3,7 @@
 namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Inertia\Inertia;
+use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
 use Truvoicer\TruFetcherCore\Models\Page;
 use Truvoicer\TruFetcherCore\Models\PageColumnBlock;
@@ -12,6 +13,7 @@ class PerspectivesFeaturedBlock extends PerspectivesBlock
     public function __construct(
         protected PerspectiveService $perspectiveService
     ) {}
+
     public function inertiaDependencies(
         PageColumnBlock $block,
         Page $page,
@@ -22,20 +24,22 @@ class PerspectivesFeaturedBlock extends PerspectivesBlock
             $validated = $this->validator->validated();
         }
         $data = $block->getData();
+        /** @var User|null $user */
+        $user = $this->getUser();
+
         return [
             'user' => Inertia::optional(
-                function () {
-                    $user = $this->getUser();
+                function () use ($user) {
 
                     return $user ? $this->userResource::make($user) : null;
                 }
             ),
             'featured' => $this->perspectiveService
                 ->setPaginate(true)
-                ->setLimit((!empty($validated['featured_limit']) ? (int)$validated['featured_limit'] : 5))
-                ->setPage((!empty($validated['featured_page']) ? (int)$validated['featured_page'] : 1))
-                ->setPerPage((!empty($validated['featured_per_page']) ? (int)$validated['featured_per_page'] : 10))
-                ->getFeaturedPerspectives($this->getUser()),
+                ->setLimit((! empty($validated['featured_limit']) ? (int) $validated['featured_limit'] : 5))
+                ->setPage((! empty($validated['featured_page']) ? (int) $validated['featured_page'] : 1))
+                ->setPerPage((! empty($validated['featured_per_page']) ? (int) $validated['featured_per_page'] : 10))
+                ->getFeaturedPerspectives($user),
             ...$this->buildPermalinks($data),
         ];
     }
@@ -44,6 +48,7 @@ class PerspectivesFeaturedBlock extends PerspectivesBlock
         PageColumnBlock $block,
         Page $page,
     ): array {
+        /** @var User|null $user */
         $user = $this->getUser();
 
         $validated = null;
@@ -51,13 +56,14 @@ class PerspectivesFeaturedBlock extends PerspectivesBlock
             $validated = $this->validator->validated();
         }
         $data = $block->getData();
+
         return [
             'user' => $user ? $this->userResource::make($user) : null,
             'featured' => $this->perspectiveService
                 ->setPaginate(true)
-                ->setLimit((!empty($validated['featured_limit']) ? (int)$validated['featured_limit'] : 5))
-                ->setPage((!empty($validated['featured_page']) ? (int)$validated['featured_page'] : 1))
-                ->setPerPage((!empty($validated['featured_per_page']) ? (int)$validated['featured_per_page'] : 10))
+                ->setLimit((! empty($validated['featured_limit']) ? (int) $validated['featured_limit'] : 5))
+                ->setPage((! empty($validated['featured_page']) ? (int) $validated['featured_page'] : 1))
+                ->setPerPage((! empty($validated['featured_per_page']) ? (int) $validated['featured_per_page'] : 10))
                 ->getFeaturedPerspectives($user),
             ...$this->buildPermalinks($data),
         ];

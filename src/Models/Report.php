@@ -4,7 +4,6 @@
 
 namespace Truvoicer\TfPerspectives\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,15 +22,14 @@ use Illuminate\Support\Carbon;
  * non-terminal statuses, or by an application-level check in the report
  * controller. See the migration before relying on either.
  *
- * @property int          $id
- * @property int          $perspective_id
- * @property int          $user_id
- * @property string       $reason
- * @property string|null  $notes
- * @property string       $status
- * @property Carbon|null  $created_at
- * @property Carbon|null  $updated_at
- *
+ * @property int $id
+ * @property int $perspective_id
+ * @property int $user_id
+ * @property string $reason
+ * @property string|null $notes
+ * @property string $status
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read Perspective $perspective
  * @property-read User        $user
  */

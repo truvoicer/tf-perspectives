@@ -3,15 +3,13 @@
 namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Inertia\Inertia;
+use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
-use Truvoicer\TruFetcherCore\Contracts\Override;
-use Truvoicer\TruFetcherCore\Http\Resources\Page\PageResource;
 use Truvoicer\TruFetcherCore\Models\Page;
 use Truvoicer\TruFetcherCore\Models\PageColumnBlock;
 
 class PerspectivesFeedBlock extends PerspectivesBlock
 {
-
     public function __construct(
         protected PerspectiveService $perspectiveService
     ) {}
@@ -23,24 +21,24 @@ class PerspectivesFeedBlock extends PerspectivesBlock
         $data = $block->getData();
 
         $validated = $this->getValidator()?->validated();
-        $search = (!empty($validated['q'])) ? $validated['q'] : '';
-        $tab = (!empty($validated['tab'])) ? $validated['tab'] : 'default';
+        $search = (isset($validated['q'])) ? $validated['q'] : '';
+        $tab = (isset($validated['tab'])) ? $validated['tab'] : 'default';
+        /** @var User|null $user */
+        $user = $this->getUser();
 
         return [
             'user' => Inertia::optional(
-                function () {
-                    $user = $this->getUser();
-
+                function () use ($user) {
                     return $user ? $this->userResource::make($user) : null;
                 }
             ),
 
             'perspectives' => $this->perspectiveService->setPaginate(true)->fetchPerspectives(
-                $this->getUser(),
-                $search ?? '',
-                $tab ?? 'default'
+                $user,
+                $search,
+                $tab
             ),
-            'filters'      => ['q' => $search, 'tab' => $tab],
+            'filters' => ['q' => $search, 'tab' => $tab],
             ...$this->buildPermalinks($data),
         ];
     }
@@ -49,20 +47,22 @@ class PerspectivesFeedBlock extends PerspectivesBlock
         PageColumnBlock $block,
         Page $page,
     ): array {
+        /** @var User|null $user */
         $user = $this->getUser();
         $data = $block->getData();
 
         $validated = $this->getValidator()?->validated();
-        $search = (!empty($validated['q'])) ? $validated['q'] : '';
-        $tab = (!empty($validated['tab'])) ? $validated['tab'] : 'default';
+        $search = (! empty($validated['q'])) ? $validated['q'] : '';
+        $tab = (! empty($validated['tab'])) ? $validated['tab'] : 'default';
+
         return [
             'user' => $user ? $this->userResource::make($user) : null,
             'perspectives' => $this->perspectiveService->setPaginate(true)->fetchPerspectives(
                 $user,
-                $search ?? '',
-                $tab ?? 'default'
+                $search,
+                $tab
             ),
-            'filters'      => ['q' => $search, 'tab' => $tab],
+            'filters' => ['q' => $search, 'tab' => $tab],
             ...$this->buildPermalinks($data),
         ];
     }

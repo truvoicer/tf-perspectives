@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Responses/LogoutResponse.php
 
 namespace Truvoicer\TfPerspectives\Http\Responses;

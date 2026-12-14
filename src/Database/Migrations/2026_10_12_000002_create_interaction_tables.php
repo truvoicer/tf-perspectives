@@ -1,4 +1,5 @@
 <?php
+
 // .../database/migrations/2025_01_01_000002_create_interaction_tables.php
 
 use Illuminate\Database\Migrations\Migration;

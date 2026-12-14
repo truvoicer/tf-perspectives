@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/ReportController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
@@ -14,7 +15,7 @@ class ReportController extends Controller
     {
         $data = $request->validate([
             'reason' => ['required', 'string', Rule::in(['spam', 'harassment', 'misinformation', 'off-topic', 'other'])],
-            'notes'  => ['nullable', 'string', 'max:500'],
+            'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
         // Prevent duplicate reports by the same user for the same perspective.
@@ -26,9 +27,9 @@ class ReportController extends Controller
         if (! $exists) {
             Report::create([
                 'perspective_id' => $perspective->id,
-                'user_id'        => $request->user()->id,
-                'reason'         => $data['reason'],
-                'notes'          => $data['notes'] ?? null,
+                'user_id' => $request->user()->id,
+                'reason' => $data['reason'],
+                'notes' => $data['notes'] ?? null,
             ]);
         }
 

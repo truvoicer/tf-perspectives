@@ -5,6 +5,7 @@
 namespace Truvoicer\TfPerspectives\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,29 +21,30 @@ use Illuminate\Support\Carbon;
  * and are additionally linked into a flat thread via {@see self::$root_id}
  * so that every node in a conversation can be fetched with {@see self::scopeThread()}.
  *
- * @property int                        $id
- * @property int                        $user_id
- * @property int|null                   $parent_id
- * @property int|null                   $root_id
- * @property int|null                   $perspective_category_id
- * @property string                     $voice
- * @property string                     $body
- * @property int                        $depth
- * @property string|null                $mood
- * @property Carbon|null                $created_at
- * @property Carbon|null                $updated_at
- *
+ * @property int $id
+ * @property int $user_id
+ * @property int|null $parent_id
+ * @property int|null $root_id
+ * @property int|null $perspective_category_id
+ * @property bool|null $is_anonymous
+ * @property bool|null $is_featured
+ * @property string $voice
+ * @property string $body
+ * @property int $depth
+ * @property string|null $mood
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read User|null             $author
  * @property-read Perspective|null      $parent
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Perspective> $children
- * @property-read \Illuminate\Database\Eloquent\Collection<int, PerspectiveEmpathy> $empathies
+ * @property-read Collection<int, Perspective> $children
+ * @property-read Collection<int, PerspectiveEmpathy> $empathies
  * @property-read PerspectiveCategory|null $category
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Tag> $tags
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Reaction> $reactions
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Bookmark> $bookmarks
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Report> $reports
- * @property-read \Illuminate\Database\Eloquent\Collection<int, PerspectiveView> $views
- * @property-read \Illuminate\Database\Eloquent\Collection<int, PerspectiveShoe> $shoes
+ * @property-read Collection<int, Tag> $tags
+ * @property-read Collection<int, Reaction> $reactions
+ * @property-read Collection<int, Bookmark> $bookmarks
+ * @property-read Collection<int, Report> $reports
+ * @property-read Collection<int, PerspectiveView> $views
+ * @property-read Collection<int, PerspectiveShoe> $shoes
  *
  * @method static Builder|Perspective thread(int $rootId)
  * @method static Builder|Perspective query()
@@ -76,9 +78,9 @@ class Perspective extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'depth'     => 'integer',
+        'depth' => 'integer',
         'parent_id' => 'integer',
-        'root_id'   => 'integer',
+        'root_id' => 'integer',
     ];
 
     /**
@@ -128,8 +130,7 @@ class Perspective extends Model
      *
      * Matches the root node itself plus all descendants sharing that `root_id`.
      *
-     * @param  Builder<Perspective> $query
-     * @param  int                  $rootId
+     * @param  Builder<Perspective>  $query
      * @return Builder<Perspective>
      */
     public function scopeThread(Builder $query, int $rootId): Builder

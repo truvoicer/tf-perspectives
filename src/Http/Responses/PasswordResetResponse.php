@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Responses/PasswordResetResponse.php
 
 namespace Truvoicer\TfPerspectives\Http\Responses;
@@ -24,6 +25,7 @@ class PasswordResetResponse extends ResponsesPasswordResetResponse
                 if ($request->wantsJson() && ! $request->header('X-Inertia')) {
                     return response()->json(['message' => trans($this->status ?? 'passwords.reset')]);
                 }
+
                 return redirect()->route('perspectives.login')->with('status', trans($this->status ?? 'passwords.reset'));
             },
         ];

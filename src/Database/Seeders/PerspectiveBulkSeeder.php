@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/PerspectiveBulkSeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;
@@ -17,7 +18,9 @@ class PerspectiveBulkSeeder extends Seeder
         $users = User::query()->get()->all();
         $categories = PerspectiveCategory::query()->get()->all();
 
-        if (empty($users) || empty($categories)) return;
+        if (empty($users) || empty($categories)) {
+            return;
+        }
 
         $voices = $this->voices();
         $moods = ['hopeful', 'weary', 'curious', 'grateful', 'determined', 'afraid', 'angry'];

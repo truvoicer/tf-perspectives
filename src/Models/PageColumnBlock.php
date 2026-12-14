@@ -39,7 +39,6 @@ use Truvoicer\TruFetcherCore\Models\PageColumnBlock as ModelsPageColumnBlock;
  */
 class PageColumnBlock extends ModelsPageColumnBlock
 {
-
     /**
      * Get the block
      *
@@ -53,12 +52,12 @@ class PageColumnBlock extends ModelsPageColumnBlock
         }
         if (! $block instanceof Block && ! $block instanceof EnumsBlock) {
             throw new \InvalidArgumentException(sprintf(
-                'Block must be instance of %s or %s, got %s',
+                'Block must be instance of %s or %s',
                 Block::class,
                 EnumsBlock::class,
-                is_object($block) ? get_class($block) : gettype($block)
             ));
         }
+
         return $block;
     }
 
@@ -71,15 +70,13 @@ class PageColumnBlock extends ModelsPageColumnBlock
     {
         if (! $block instanceof Block && ! $block instanceof EnumsBlock) {
             throw new \InvalidArgumentException(sprintf(
-                'Block must be instance of %s or %s, got %s',
+                'Block must be instance of %s or %s',
                 Block::class,
                 EnumsBlock::class,
-                is_object($block) ? get_class($block) : gettype($block)
             ));
         }
         $this->attributes['block'] = $block->value;
 
         return $this;
     }
-
 }

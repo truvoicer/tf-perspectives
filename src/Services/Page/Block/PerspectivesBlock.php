@@ -2,18 +2,18 @@
 
 namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
 use Truvoicer\TruFetcherCore\Contracts\Override;
 use Truvoicer\TruFetcherCore\Models\Page;
 use Truvoicer\TruFetcherCore\Services\Page\Block\PageBlock;
-use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
 
 class PerspectivesBlock extends PageBlock
 {
-
     private function resolveModelForTable(string $table): ?string
     {
-        // perspective_categories -> PerspectiveCategory -> App\Models\PerspectiveCategory
-        $studly = str_replace(' ', '', ucwords(str_replace('_', ' ', \Illuminate\Support\Str::singular($table))));
+        $studly = str_replace(' ', '', ucwords(str_replace('_', ' ', Str::singular($table))));
 
         foreach (
             [
@@ -22,7 +22,7 @@ class PerspectivesBlock extends PageBlock
                 "Truvoicer\\TruFetcherCore\\Models\\{$studly}",
             ] as $candidate
         ) {
-            if (class_exists($candidate) && is_subclass_of($candidate, \Illuminate\Database\Eloquent\Model::class)) {
+            if (class_exists($candidate) && is_subclass_of($candidate, Model::class)) {
                 return $candidate;
             }
         }
@@ -34,8 +34,10 @@ class PerspectivesBlock extends PageBlock
     {
         $validRoutes = array_filter($routeParameters, function ($routeName) {
             $route = $this->findRouteByParameter($routeName);
-            return $route !== null && !empty($route['value']) && isset($route['column']);
+
+            return $route !== null && ! empty($route['value']) && isset($route['column']);
         });
+
         return array_map(function ($routeName) {
             // Resolve the model class for the table.
             $modelClass = $this->resolveModelForTable($routeName);
@@ -46,9 +48,11 @@ class PerspectivesBlock extends PageBlock
             $route['model'] = $modelClass::query()
                 ->where($column, $value)
                 ->first();
+
             return $route;
         }, $validRoutes);
     }
+
     protected function getPerspectiveCategory(?array $routeParameters = []): ?PerspectiveCategory
     {
         $route = $this->findRouteByParameter('perspective_categories');
@@ -74,7 +78,7 @@ class PerspectivesBlock extends PageBlock
         $links = [];
         $parsePageTypes = $this->parsePageTypes($data, $pageTypes, 'model');
         foreach ($pageTypes as $key => $type) {
-            if (!empty($parsePageTypes[$type]) && is_object($parsePageTypes[$type]) && $parsePageTypes[$type]::class === Override::resolveClass(Page::class)) {
+            if (! empty($parsePageTypes[$type]) && is_object($parsePageTypes[$type]) && Override::resolveClass(Page::class) === $parsePageTypes[$type]::class) {
                 switch ($type) {
                     case 'thread_page':
                         $links['threadPagePermalink'] = $parsePageTypes[$type]->getPermalink();
@@ -97,6 +101,7 @@ class PerspectivesBlock extends PageBlock
                 }
             }
         }
+
         return $links;
     }
 }

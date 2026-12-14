@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Enums/MorphEntity.php
 
 namespace Truvoicer\TfPerspectives\Enums;

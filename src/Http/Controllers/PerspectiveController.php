@@ -1,19 +1,18 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/PerspectiveController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Truvoicer\TfPerspectives\Http\Controllers\Concerns\TransformsPerspectives;
 use Truvoicer\TfPerspectives\Http\Controllers\Concerns\TransformsShoes;
-use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
 use Truvoicer\TfPerspectives\Models\Perspective;
-use Truvoicer\TfPerspectives\Models\ShoeDiscussion;
-use Truvoicer\TfPerspectives\Services\CategoryService;
+use Truvoicer\TfPerspectives\Models\User;
+use Truvoicer\TfPerspectives\Notifications\PerspectiveBranched;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
 
 class PerspectiveController extends Controller
@@ -25,45 +24,49 @@ class PerspectiveController extends Controller
         protected PerspectiveService $perspectiveService
     ) {}
 
-
     public function index(Request $request): Response
     {
+        /** @var User|null $user */
+        $user = $request->user();
         $search = $request->input('q', '');
         $tab = $request->input('tab', 'default');
 
         return Inertia::render(config('tf-perspectives.auth_views.feed'), [
             'perspectives' => $this->perspectiveService->setPaginate(true)->fetchPerspectives(
-                $request->user(),
+                $user,
                 $search ?? '',
                 $tab ?? 'default'
             ),
-            'filters'      => ['q' => $search, 'tab' => $tab],
-            'featured'     => $this->perspectiveService->setPaginate(true)->setLimit(5)->getFeaturedPerspectives($request->user()),
-            'stats'        => $this->perspectiveService->getPerspectiveStats(),
+            'filters' => ['q' => $search, 'tab' => $tab],
+            'featured' => $this->perspectiveService->setPaginate(true)->setLimit(5)->getFeaturedPerspectives($user),
+            'stats' => $this->perspectiveService->getPerspectiveStats(),
         ]);
     }
 
     public function show(Request $request, Perspective $perspective): Response
     {
-        $rootId   = $perspective->rootId();
+        $rootId = $perspective->rootId();
+
+        /** @var User|null $user */
+        $user = $request->user();
 
         return Inertia::render(config('tf-perspectives.auth_views.thread'), [
-            'rootId'       => $rootId,
-            'maxDepth'     => Perspective::MAX_DEPTH,
-            'perspectives' => $this->perspectiveService->getPerspectiveThread($perspective, $request->user()),
+            'rootId' => $rootId,
+            'maxDepth' => Perspective::MAX_DEPTH,
+            'perspectives' => $this->perspectiveService->getPerspectiveThread($perspective, $user),
         ]);
     }
 
-
     public function store(Request $request)
     {
+
         $data = $request->validate([
-            'body'         => ['required', 'string', 'min:10', 'max:2000'],
-            'voice'        => ['nullable', 'string', 'max:120'],
-            'parent_id'    => ['nullable', 'integer', 'exists:perspectives,id'],
-            'perspective_category_id'  => ['nullable', 'integer', 'exists:perspective_categories,id'],
-            'mood'         => ['nullable', 'string', 'max:32'],
-            'tags'         => ['nullable', 'string', 'max:255'],
+            'body' => ['required', 'string', 'min:10', 'max:2000'],
+            'voice' => ['nullable', 'string', 'max:120'],
+            'parent_id' => ['nullable', 'integer', 'exists:perspectives,id'],
+            'perspective_category_id' => ['nullable', 'integer', 'exists:perspective_categories,id'],
+            'mood' => ['nullable', 'string', 'max:32'],
+            'tags' => ['nullable', 'string', 'max:255'],
             'is_anonymous' => ['nullable', 'boolean'],
         ]);
 
@@ -78,27 +81,29 @@ class PerspectiveController extends Controller
                 ]);
             }
         }
+        /** @var User|null $user */
+        $user = $request->user();
 
         $perspective = Perspective::create([
-            'user_id'      => $request->user()->id,
-            'parent_id'    => $parent?->id,
-            'root_id'      => $parent?->rootId(),
-            'perspective_category_id'  => $parent?->perspective_category_id ?? ($data['perspective_category_id'] ?? null),
-            'voice'        => $data['voice'] ?? null,
-            'body'         => $data['body'],
-            'mood'         => $data['mood'] ?? null,
+            'user_id' => $user->id,
+            'parent_id' => $parent?->id,
+            'root_id' => $parent?->rootId(),
+            'perspective_category_id' => $parent->perspective_category_id ?? ($data['perspective_category_id'] ?? null),
+            'voice' => $data['voice'] ?? null,
+            'body' => $data['body'],
+            'mood' => $data['mood'] ?? null,
             'is_anonymous' => (bool) ($data['is_anonymous'] ?? false),
-            'depth'        => $parent ? $parent->depth + 1 : 0,
+            'depth' => $parent ? $parent->depth + 1 : 0,
         ]);
 
         $this->syncTags($perspective, $data['tags'] ?? null);
 
         // Notify the parent author about the branch, unless it's their own.
-        if ($parent && $parent->user_id !== $request->user()->id) {
+        if ($parent && $parent->user_id !== $user->id) {
             $parent->author?->notify(
-                new \Truvoicer\TfPerspectives\Notifications\PerspectiveBranched(
+                new PerspectiveBranched(
                     $perspective,
-                    $request->user(),
+                    $user,
                 ),
             );
         }
@@ -117,19 +122,19 @@ class PerspectiveController extends Controller
         );
 
         $data = $request->validate([
-            'body'                    => ['required', 'string', 'min:10', 'max:2000'],
-            'voice'                   => ['nullable', 'string', 'max:120'],
+            'body' => ['required', 'string', 'min:10', 'max:2000'],
+            'voice' => ['nullable', 'string', 'max:120'],
             'perspective_category_id' => ['nullable', 'integer', 'exists:perspective_categories,id'],
-            'mood'                    => ['nullable', 'string', 'max:32'],
-            'tags'                    => ['nullable', 'string', 'max:255'],
-            'is_anonymous'            => ['nullable', 'boolean'],
+            'mood' => ['nullable', 'string', 'max:32'],
+            'tags' => ['nullable', 'string', 'max:255'],
+            'is_anonymous' => ['nullable', 'boolean'],
         ]);
 
         $perspective->fill([
-            'voice'                   => $data['voice'] ?? null,
-            'body'                    => $data['body'],
-            'mood'                    => $data['mood'] ?? null,
-            'is_anonymous'            => (bool) ($data['is_anonymous'] ?? false),
+            'voice' => $data['voice'] ?? null,
+            'body' => $data['body'],
+            'mood' => $data['mood'] ?? null,
+            'is_anonymous' => (bool) ($data['is_anonymous'] ?? false),
             // Only allow changing the category on a root perspective. Branch
             // categories are inherited from their parent, so editing them here
             // would create a mismatch in the tree.
@@ -144,6 +149,4 @@ class PerspectiveController extends Controller
 
         return redirect()->back();
     }
-
-
 }

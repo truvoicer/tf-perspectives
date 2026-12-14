@@ -1,9 +1,11 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/Concerns/TransformsPerspectives.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers\Concerns;
 
 use Truvoicer\TfPerspectives\Models\Perspective;
+use Truvoicer\TfPerspectives\Models\Tag;
 use Truvoicer\TfPerspectives\Models\User;
 
 trait TransformsPerspectives
@@ -15,48 +17,49 @@ trait TransformsPerspectives
      */
     public function transform(Perspective $p, ?int $viewerId = null): array
     {
-        $viewerId ??= request()->user()?->id;
+        /** @var User|null $user */
+        $user = request()->user();
+        $viewerId ??= $user?->id;
 
         // Anonymous posts hide the author unless you wrote it.
         $showAuthor = ! $p->is_anonymous || ($viewerId !== null && $viewerId === $p->user_id);
 
-
         return [
-            'id'             => $p->id,
-            'parent_id'      => $p->parent_id,
-            'root_id'        => $p->root_id,
-            'depth'          => (int) $p->depth,
-            'voice'          => $p->voice,
-            'body'           => $p->body,
-            'mood'           => $p->mood,
-            'is_anonymous'   => (bool) $p->is_anonymous,
+            'id' => $p->id,
+            'parent_id' => $p->parent_id,
+            'root_id' => $p->root_id,
+            'depth' => (int) $p->depth,
+            'voice' => $p->voice,
+            'body' => $p->body,
+            'mood' => $p->mood,
+            'is_anonymous' => (bool) $p->is_anonymous,
             'is_owner' => $viewerId !== null && $viewerId === $p->user_id,
-            'author'         => $showAuthor && $p->relationLoaded('author') && $p->author
+            'author' => $showAuthor && $p->relationLoaded('author') && $p->author
                 ? $this->transformAuthor($p->author)
                 : null,
-            'category'       => $p->relationLoaded('category') && $p->category
+            'category' => $p->relationLoaded('category') && $p->category
                 ? $this->transformPerspectiveCategory($p->category)
                 : null,
-            'tags'           => $p->relationLoaded('tags')
+            'tags' => $p->relationLoaded('tags')
                 ? $p->tags->pluck('name')->values()->all()
                 : [],
-            'reactions'      => $this->transformReactions($p, $viewerId),
+            'reactions' => $this->transformReactions($p, $viewerId),
             'children_count' => (int) ($p->children_count ?? 0),
             'bookmark_count' => (int) ($p->bookmarks_count ?? 0),
-            'is_bookmarked'  => (bool) ($p->is_bookmarked ?? false),
-            'can_branch'     => $p->depth < Perspective::MAX_DEPTH,
+            'is_bookmarked' => (bool) ($p->is_bookmarked ?? false),
+            'can_branch' => $p->depth < Perspective::MAX_DEPTH,
             'view_count' => (int) ($p->views_count ?? 0),
-            'created_at'     => optional($p->created_at)->toIso8601String(),
+            'created_at' => optional($p->created_at)->toIso8601String(),
         ];
     }
 
     public function transformAuthor(User $user): array
     {
         return [
-            'id'         => $user->id,
+            'id' => $user->id,
             'first_name' => $user->first_name,
-            'last_name'  => $user->last_name,
-            'display_name'     => $user->display_name ?? 'user-' . $user->id,
+            'last_name' => $user->last_name,
+            'display_name' => $user->display_name ?? 'user-'.$user->id,
             // 'avatar_url' => $user->avatar_url ?? null,
         ];
     }
@@ -64,12 +67,12 @@ trait TransformsPerspectives
     public function transformPerspectiveCategory($category): array
     {
         return [
-            'id'          => $category->id,
-            'name'        => $category->name,
-            'slug'        => $category->slug,
+            'id' => $category->id,
+            'name' => $category->name,
+            'slug' => $category->slug,
             'description' => $category->description,
-            'icon'        => $category->icon,
-            'color'       => $category->color,
+            'icon' => $category->icon,
+            'color' => $category->color,
             'perspectives_count' => isset($category->perspectives_count)
                 ? (int) $category->perspectives_count
                 : null,
@@ -84,7 +87,7 @@ trait TransformsPerspectives
         $counts = [
             'empathy' => 0,
             'insight' => 0,
-            'relate'  => 0,
+            'relate' => 0,
             'curious' => 0,
         ];
 
@@ -120,7 +123,7 @@ trait TransformsPerspectives
 
         if ($viewerId) {
             $query->withExists([
-                'bookmarks as is_bookmarked' => fn($q) => $q->where('user_id', $viewerId),
+                'bookmarks as is_bookmarked' => fn ($q) => $q->where('user_id', $viewerId),
             ]);
         }
     }
@@ -132,18 +135,19 @@ trait TransformsPerspectives
     {
         if ($raw === null || $raw === '') {
             $perspective->tags()->sync([]);
+
             return;
         }
 
         $names = collect(explode(',', $raw))
-            ->map(fn($t) => trim(strtolower($t)))
-            ->filter(fn($t) => $t !== '' && preg_match('/^[a-z0-9-]+$/', $t))
+            ->map(fn ($t) => trim(strtolower($t)))
+            ->filter(fn ($t) => $t !== '' && preg_match('/^[a-z0-9-]+$/', $t))
             ->unique()
             ->take(5)
             ->values();
 
         $ids = $names->map(function (string $name) {
-            return \Truvoicer\TfPerspectives\Models\Tag::firstOrCreate(
+            return Tag::firstOrCreate(
                 ['name' => $name],
             )->id;
         });

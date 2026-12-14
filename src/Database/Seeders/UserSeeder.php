@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/UserSeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;
@@ -14,10 +15,10 @@ class UserSeeder extends Seeder
             User::updateOrCreate(
                 ['email' => $p['email']],
                 [
-                    'first_name'   => $p['first'],
-                    'last_name'    => $p['last'],
+                    'first_name' => $p['first'],
+                    'last_name' => $p['last'],
                     'display_name' => $p['display'],
-                    'password'     => 'password',
+                    'password' => 'password',
                 ],
             );
         }

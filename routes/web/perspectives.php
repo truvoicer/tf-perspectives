@@ -1,27 +1,25 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/routes/web/perspectives.php
 
 use Illuminate\Support\Facades\Route;
-use Truvoicer\TfPerspectives\Http\Controllers\{
-    BookmarkController,
-    DashboardController,
-    FollowController,
-    NotificationController,
-    PerspectiveController,
-    ProfileController,
-    ReactionController,
-    ReportController,
-    SearchController,
-    EmpathyController,
-    PerspectiveCategoryController,
-    ShoeController,
-    VerificationController,
-};
+use Truvoicer\TfPerspectives\Http\Controllers\BookmarkController;
+use Truvoicer\TfPerspectives\Http\Controllers\DashboardController;
+use Truvoicer\TfPerspectives\Http\Controllers\EmpathyController;
+use Truvoicer\TfPerspectives\Http\Controllers\FollowController;
+use Truvoicer\TfPerspectives\Http\Controllers\NotificationController;
+use Truvoicer\TfPerspectives\Http\Controllers\PerspectiveCategoryController;
+use Truvoicer\TfPerspectives\Http\Controllers\PerspectiveController;
+use Truvoicer\TfPerspectives\Http\Controllers\ProfileController;
+use Truvoicer\TfPerspectives\Http\Controllers\ReactionController;
+use Truvoicer\TfPerspectives\Http\Controllers\ReportController;
+use Truvoicer\TfPerspectives\Http\Controllers\SearchController;
+use Truvoicer\TfPerspectives\Http\Controllers\ShoeController;
+use Truvoicer\TfPerspectives\Http\Controllers\VerificationController;
 use Truvoicer\TruFetcherCore\Http\Controllers\Auth\Social\Facebook\FacebookLoginController;
 use Truvoicer\TruFetcherCore\Http\Controllers\Auth\Social\Google\GoogleLoginController;
 
 Route::prefix('perspectives')->name('perspectives.')->group(function () {
-
 
     Route::middleware('guest')->group(function () {
 
@@ -30,7 +28,6 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
 
         Route::post('/auth/facebook/login', [FacebookLoginController::class, 'store'])
             ->name('auth.facebook.login');
-
 
         Route::get('/login', function () {
             return inertia(
@@ -76,7 +73,7 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
             ->middleware('throttle:6,1')
             ->name('verification.send');
 
-        Route::get('/account', fn() => inertia('@tf-perspectives::account'))->name('account');
+        Route::get('/account', fn () => inertia('@tf-perspectives::account'))->name('account');
     });
 
     // ── Main app ────────────────────────────────────────────────────────

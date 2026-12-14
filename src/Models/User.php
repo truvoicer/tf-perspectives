@@ -4,36 +4,35 @@
 
 namespace Truvoicer\TfPerspectives\Models;
 
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Notifications\Notifiable;
 use Truvoicer\TruFetcherCore\Models\User as ModelsUser;
 
 /**
- * The package-facing {@see \Truvoicer\TruFetcherCore\Models\User} subclass.
- *
  * Extends the core host-app user model and adds the tf-perspectives
  * relationships (perspectives, empathies, follows, reactions received).
  * Anything defined on the parent (auth, profile, roles) is inherited.
  *
- * @property int          $id
- * @property string       $name
- * @property string       $email
- * @property string       $password
- * @property Carbon|null  $email_verified_at
- * @property string|null  $remember_token
- * @property Carbon|null  $created_at
- * @property Carbon|null  $updated_at
- *
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Perspective>      $perspectives
- * @property-read \Illuminate\Database\Eloquent\Collection<int, PerspectiveEmpathy> $empathies
- * @property-read \Illuminate\Database\Eloquent\Collection<int, User>             $following
- * @property-read \Illuminate\Database\Eloquent\Collection<int, User>             $followers
- * @property-read \Illuminate\Database\Eloquent\Collection<int, Reaction>          $reactionsReceived
+ * @property int $id
+ * @property string $name
+ * @property-read string  $display_name
+ * @property string $email
+ * @property string $password
+ * @property Carbon|null $email_verified_at
+ * @property string|null $remember_token
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property-read Collection<int, Perspective>      $perspectives
+ * @property-read Collection<int, PerspectiveEmpathy> $empathies
+ * @property-read Collection<int, User>             $following
+ * @property-read Collection<int, User>             $followers
+ * @property-read Collection<int, Reaction>          $reactionsReceived
  */
 class User extends ModelsUser
 {
@@ -61,7 +60,7 @@ class User extends ModelsUser
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'password'          => 'hashed',
+        'password' => 'hashed',
     ];
 
     /**

@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/FollowSeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;
@@ -16,7 +17,9 @@ class FollowSeeder extends Seeder
 
         foreach ($users as $i => $followerId) {
             $weight = ($i % 5 === 0) ? rand(10, min(25, $total - 1)) : rand(0, 6);
-            if ($weight === 0) continue;
+            if ($weight === 0) {
+                continue;
+            }
 
             $targets = collect($users)
                 ->reject(fn ($id) => $id === $followerId)

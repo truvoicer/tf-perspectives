@@ -5,20 +5,22 @@ namespace Truvoicer\TfPerspectives\Services;
 use Truvoicer\TfPerspectives\Http\Controllers\Concerns\TransformsPerspectives;
 use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
 
-class CategoryService {
-
+class CategoryService
+{
     use TransformsPerspectives;
 
-    public static function getAllCategoriesQuery() {
+    public static function getAllCategoriesQuery()
+    {
         return PerspectiveCategory::query()
-                ->withCount('perspectives')
-                ->orderBy('sort_order');
+            ->withCount('perspectives')
+            ->orderBy('sort_order');
     }
 
-    public static function getAllCategories() {
+    public static function getAllCategories()
+    {
         return self::getAllCategoriesQuery()
-                ->get()
-                ->map(fn(PerspectiveCategory $c) => (new self())->transformPerspectiveCategory($c))
-                ->all();
+            ->get()
+            ->map(fn (PerspectiveCategory $c) => (new self)->transformPerspectiveCategory($c))
+            ->all();
     }
 }

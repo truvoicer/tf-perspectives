@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/migrations/2025_01_01_000005_create_perspective_shoes_tables.php
 
 use Illuminate\Database\Migrations\Migration;

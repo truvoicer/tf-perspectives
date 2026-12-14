@@ -1,7 +1,7 @@
 <?php
 
 return [
-  /*
+    /*
     |--------------------------------------------------------------------------
     | Auth view components
     |--------------------------------------------------------------------------
@@ -18,20 +18,20 @@ return [
     */
 
     'auth_views' => [
-        'login'           => '@tf-perspectives::auth',
-        'register'        => '@tf-perspectives::auth',
+        'login' => '@tf-perspectives::auth',
+        'register' => '@tf-perspectives::auth',
         'forgot_password' => '@tf-perspectives::auth/forgot-password',
-        'reset_password'  => '@tf-perspectives::auth/reset-password',
-        'verify_email'    => '@tf-perspectives::auth/verify-email',
-        'bookmarks'        => 'bookmarks',
-        'dashboard'       => 'dashboard',
-        'notifications'   => '@tf-perspectives::notifications',
-        'categories.index'         => 'perspective-categories/index',
-        'categories.show'          => 'perspective-categories/show',
+        'reset_password' => '@tf-perspectives::auth/reset-password',
+        'verify_email' => '@tf-perspectives::auth/verify-email',
+        'bookmarks' => 'bookmarks',
+        'dashboard' => 'dashboard',
+        'notifications' => '@tf-perspectives::notifications',
+        'categories.index' => 'perspective-categories/index',
+        'categories.show' => 'perspective-categories/show',
         'feed' => 'feed',
         'thread' => 'thread',
         'profile.show' => 'profile/show',
-        'search' => 'search'
+        'search' => 'search',
     ],
     'load_web_routes' => true,
     'load_api_routes' => true,

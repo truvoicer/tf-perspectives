@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Services/ShoeService.php
 
 namespace Truvoicer\TfPerspectives\Services;
@@ -38,11 +39,11 @@ class ShoeService
         ) {
             return PerspectiveShoe::create([
                 'perspective_id' => $perspective->id,
-                'user_id'        => $userId,
-                'voice'          => $voice,
-                'body'           => $body,
-                'mood'           => $mood,
-                'is_anonymous'   => $anonymous,
+                'user_id' => $userId,
+                'voice' => $voice,
+                'body' => $body,
+                'mood' => $mood,
+                'is_anonymous' => $anonymous,
             ]);
         });
     }
@@ -79,12 +80,12 @@ class ShoeService
             $shoe, $userId, $body, $parent, $anonymous,
         ) {
             return ShoeDiscussion::create([
-                'shoe_id'      => $shoe->id,
-                'user_id'      => $userId,
-                'parent_id'    => $parent?->id,
-                'body'         => $body,
+                'shoe_id' => $shoe->id,
+                'user_id' => $userId,
+                'parent_id' => $parent?->id,
+                'body' => $body,
                 'is_anonymous' => $anonymous,
-                'depth'        => $parent ? $parent->depth + 1 : 0,
+                'depth' => $parent ? $parent->depth + 1 : 0,
             ]);
         });
     }
@@ -107,9 +108,9 @@ class ShoeService
     public function setImpact(PerspectiveShoe $shoe, ?int $rank, bool $changedView): PerspectiveShoe
     {
         $shoe->update([
-            'impact_rank'          => $rank,
-            'changed_my_view'      => $changedView,
-            'marked_by_author_at'  => now(),
+            'impact_rank' => $rank,
+            'changed_my_view' => $changedView,
+            'marked_by_author_at' => now(),
         ]);
 
         return $shoe;

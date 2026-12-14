@@ -1,11 +1,11 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/BookmarkController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Inertia\Inertia;
-use Inertia\Response;
-use Truvoicer\TfPerspectives\Services\CategoryService;
 use Truvoicer\TfPerspectives\Http\Controllers\Concerns\TransformsPerspectives;
 use Truvoicer\TfPerspectives\Models\Bookmark;
 use Truvoicer\TfPerspectives\Models\Perspective;
@@ -36,7 +36,7 @@ class BookmarkController extends Controller
         ]);
     }
 
-    public function toggle(\Illuminate\Http\Request $request, Perspective $perspective)
+    public function toggle(Request $request, Perspective $perspective)
     {
         $userId = $request->user()->id;
 
@@ -49,7 +49,7 @@ class BookmarkController extends Controller
         } else {
             Bookmark::create([
                 'perspective_id' => $perspective->id,
-                'user_id'        => $userId,
+                'user_id' => $userId,
             ]);
         }
 

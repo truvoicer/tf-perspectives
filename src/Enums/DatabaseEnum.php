@@ -7,7 +7,6 @@ use Truvoicer\TruFetcherCore\Models\PageColumnBlock;
 
 enum DatabaseEnum: string
 {
-
     case BLOCK = 'block';
 
     public function label(): string

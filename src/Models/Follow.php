@@ -4,7 +4,6 @@
 
 namespace Truvoicer\TfPerspectives\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,12 +19,11 @@ use Illuminate\Support\Carbon;
  * Note: both relations point at the same {@see User} model, so the foreign
  * keys must always be passed explicitly.
  *
- * @property int          $id
- * @property int          $follower_id
- * @property int          $followed_id
- * @property Carbon|null  $created_at
- * @property Carbon|null  $updated_at
- *
+ * @property int $id
+ * @property int $follower_id
+ * @property int $followed_id
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read User $follower
  * @property-read User $followed
  */

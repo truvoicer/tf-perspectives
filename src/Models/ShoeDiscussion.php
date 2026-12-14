@@ -4,7 +4,7 @@
 
 namespace Truvoicer\TfPerspectives\Models;
 
-use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -28,27 +28,27 @@ use Illuminate\Support\Carbon;
  * Soft-deleting a discussion therefore leaves the counter untouched until
  * the row is force-deleted — see the note on {@see self::booted()}.
  *
- * @property int          $id
- * @property int          $shoe_id
- * @property int          $user_id
- * @property int|null     $parent_id
- * @property string       $body
- * @property bool         $is_anonymous
- * @property int          $depth
- * @property Carbon|null  $created_at
- * @property Carbon|null  $updated_at
- * @property Carbon|null  $deleted_at
- *
+ * @property int $id
+ * @property int $shoe_id
+ * @property int $user_id
+ * @property int|null $parent_id
+ * @property string $body
+ * @property bool $is_anonymous
+ * @property int $depth
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property-read PerspectiveShoe                  $shoe
  * @property-read User                             $author
  * @property-read ShoeDiscussion|null              $parent
- * @property-read \Illuminate\Database\Eloquent\Collection<int, ShoeDiscussion> $children
+ * @property-read Collection<int, ShoeDiscussion> $children
  */
 class ShoeDiscussion extends Model
 {
     use HasFactory, SoftDeletes;
 
     public const MAX_DISCUSSION_DEPTH = 5; // Example value, adjust as needed
+
     /**
      * @var list<string>
      */
@@ -65,11 +65,11 @@ class ShoeDiscussion extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'shoe_id'      => 'integer',
-        'user_id'      => 'integer',
-        'parent_id'    => 'integer',
+        'shoe_id' => 'integer',
+        'user_id' => 'integer',
+        'parent_id' => 'integer',
         'is_anonymous' => 'boolean',
-        'depth'        => 'integer',
+        'depth' => 'integer',
     ];
 
     // ── Relations ────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@ class ShoeDiscussion extends Model
      */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(config('auth.providers.users.model'), 'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /**
@@ -127,7 +127,7 @@ class ShoeDiscussion extends Model
     {
         static::creating(function (self $discussion) {
             // Derive depth from the parent so callers never have to set it.
-            if ($discussion->parent_id && $discussion->depth === null) {
+            if ($discussion->parent_id) {
                 $parentDepth = (int) static::query()
                     ->whereKey($discussion->parent_id)
                     ->value('depth');

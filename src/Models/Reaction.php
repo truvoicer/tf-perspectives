@@ -4,7 +4,6 @@
 
 namespace Truvoicer\TfPerspectives\Models;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -22,13 +21,12 @@ use Illuminate\Support\Carbon;
  * Allowed types are listed in {@see self::TYPES}; new types should be added
  * to that constant so validation and UI enumerations stay in sync.
  *
- * @property int          $id
- * @property int          $perspective_id
- * @property int          $user_id
- * @property string       $type
- * @property Carbon|null  $created_at
- * @property Carbon|null  $updated_at
- *
+ * @property int $id
+ * @property int $perspective_id
+ * @property int $user_id
+ * @property string $type
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  * @property-read Perspective $perspective
  * @property-read User        $user
  *
@@ -74,8 +72,8 @@ class Reaction extends Model
     /**
      * Scope: reactions of a specific type.
      *
-     * @param  Builder<Reaction> $query
-     * @param  string            $type  One of {@see self::TYPES}.
+     * @param  Builder<Reaction>  $query
+     * @param  string  $type  One of {@see self::TYPES}.
      * @return Builder<Reaction>
      */
     public function scopeOfType($query, string $type)

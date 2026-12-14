@@ -4,6 +4,7 @@ namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Inertia\Inertia;
 use Truvoicer\TfPerspectives\Http\Requests\SearchIndexRequest;
+use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
 use Truvoicer\TruFetcherCore\Contracts\Override;
 use Truvoicer\TruFetcherCore\Models\Page;
@@ -11,7 +12,6 @@ use Truvoicer\TruFetcherCore\Models\PageColumnBlock;
 
 class PerspectivesSearchResultsBlock extends PerspectivesBlock
 {
-
     public function __construct(
         protected PerspectiveService $perspectiveService
     ) {}
@@ -19,12 +19,13 @@ class PerspectivesSearchResultsBlock extends PerspectivesBlock
     private function getFilters(): array
     {
         $validated = $this->getValidator()?->validated();
+
         return [
-            'q'        => (!empty($validated['q'])) ? trim((string) $validated['q'] ?? '') : '',
-            'tag'      => (!empty($validated['tag'])) ? trim((string) $validated['tag'] ?? '') : '',
-            'mood'     => (!empty($validated['mood'])) ? trim((string) $validated['mood'] ?? '') : '',
-            'category' => (!empty($validated['category'])) ? trim((string) $validated['category'] ?? '') : '',
-            'sort'     => (!empty($validated['sort'])) ? trim((string) $validated['sort'] ?? '') : 'recent',
+            'q' => isset($validated['q']) ? trim((string) $validated['q']) : '',
+            'tag' => isset($validated['tag']) ? trim((string) $validated['tag']) : '',
+            'mood' => isset($validated['mood']) ? trim((string) $validated['mood']) : '',
+            'category' => isset($validated['category']) ? trim((string) $validated['category']) : '',
+            'sort' => isset($validated['sort']) ? trim((string) $validated['sort']) : 'recent',
         ];
     }
 
@@ -34,23 +35,24 @@ class PerspectivesSearchResultsBlock extends PerspectivesBlock
     ): array {
         $filters = $this->getFilters();
         $data = $block->getData();
+        /** @var User|null $user */
+        $user = $this->getUser();
+
         return [
             'user' => Inertia::optional(
-                function () {
-                    $user = $this->getUser();
-
+                function () use ($user) {
                     return $user ? $this->userResource::make($user) : null;
                 }
             ),
             'filters' => $filters,
-            'perspectives' => $this->perspectiveService->search(request()->user(), [
-                'q'        => $filters['q'],
-                'tag'      => $filters['tag'],
-                'mood'     => $filters['mood'],
+            'perspectives' => $this->perspectiveService->search($user, [
+                'q' => $filters['q'],
+                'tag' => $filters['tag'],
+                'mood' => $filters['mood'],
                 'category' => $filters['category'],
-                'sort'     => $filters['sort'],
+                'sort' => $filters['sort'],
             ]),
-            'popularTags'  => $this->perspectiveService->popularTags(),
+            'popularTags' => $this->perspectiveService->popularTags(),
             ...$this->buildPermalinks($data),
         ];
     }
@@ -59,21 +61,23 @@ class PerspectivesSearchResultsBlock extends PerspectivesBlock
         PageColumnBlock $block,
         Page $page,
     ): array {
+        /** @var User|null $user */
         $user = $this->getUser();
         $data = $block->getData();
 
         $filters = $this->getFilters();
+
         return [
             'user' => $user ? $this->userResource::make($user) : null,
             'filters' => $filters,
-            'perspectives' => $this->perspectiveService->search(request()->user(), [
-                'q'        => $filters['q'],
-                'tag'      => $filters['tag'],
-                'mood'     => $filters['mood'],
+            'perspectives' => $this->perspectiveService->search($user, [
+                'q' => $filters['q'],
+                'tag' => $filters['tag'],
+                'mood' => $filters['mood'],
                 'category' => $filters['category'],
-                'sort'     => $filters['sort'],
+                'sort' => $filters['sort'],
             ]),
-            'popularTags'  => $this->perspectiveService->popularTags(),
+            'popularTags' => $this->perspectiveService->popularTags(),
             ...$this->buildPermalinks($data),
         ];
     }

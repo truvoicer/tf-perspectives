@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/seeders/PerspectiveCategorySeeder.php
 
 namespace Truvoicer\TfPerspectives\Database\Seeders;
@@ -38,7 +39,7 @@ class PerspectiveCategorySeeder extends Seeder
             ['name' => 'Family',                'icon' => 'house',           'color' => '#b8722f', 'sort_order' => 110],
             ['name' => 'Parenting',             'icon' => 'baby',            'color' => '#b8722f', 'sort_order' => 120],
             ['name' => 'Single Parenting',      'icon' => 'user',            'color' => '#b8722f', 'sort_order' => 130],
-            ['name' => 'Marriage & Partnership','icon' => 'heart',           'color' => '#b8722f', 'sort_order' => 140],
+            ['name' => 'Marriage & Partnership', 'icon' => 'heart',           'color' => '#b8722f', 'sort_order' => 140],
             ['name' => 'Divorce & Separation',  'icon' => 'heart-crack',     'color' => '#b8722f', 'sort_order' => 150],
             ['name' => 'Dating & Romance',      'icon' => 'heart',           'color' => '#b8722f', 'sort_order' => 160],
             ['name' => 'Friendship',            'icon' => 'user-group',      'color' => '#b8722f', 'sort_order' => 170],
@@ -70,7 +71,7 @@ class PerspectiveCategorySeeder extends Seeder
             ['name' => 'Immigration',           'icon' => 'plane',           'color' => '#4c6ef5', 'sort_order' => 390],
             ['name' => 'Refugees',              'icon' => 'person-through-window', 'color' => '#4c6ef5', 'sort_order' => 400],
             ['name' => 'Language & Culture',    'icon' => 'language',        'color' => '#4c6ef5', 'sort_order' => 410],
-            ['name' => 'Religion',              'icon' => 'place-of-worship','color' => '#4c6ef5', 'sort_order' => 420],
+            ['name' => 'Religion',              'icon' => 'place-of-worship', 'color' => '#4c6ef5', 'sort_order' => 420],
             ['name' => 'Spirituality',          'icon' => 'om',              'color' => '#4c6ef5', 'sort_order' => 430],
             ['name' => 'Community',             'icon' => 'people-group',    'color' => '#4c6ef5', 'sort_order' => 440],
             ['name' => 'Friendship & Social Life', 'icon' => 'user-group',   'color' => '#4c6ef5', 'sort_order' => 450],
@@ -90,7 +91,7 @@ class PerspectiveCategorySeeder extends Seeder
 
             // ─── Environment & Place ──────────────────────────────────────
             ['name' => 'Environment',           'icon' => 'leaf',            'color' => '#2b8a3e', 'sort_order' => 570],
-            ['name' => 'Climate Change',        'icon' => 'temperature-high','color' => '#2b8a3e', 'sort_order' => 580],
+            ['name' => 'Climate Change',        'icon' => 'temperature-high', 'color' => '#2b8a3e', 'sort_order' => 580],
             ['name' => 'Sustainability',        'icon' => 'recycle',         'color' => '#2b8a3e', 'sort_order' => 590],
             ['name' => 'Conservation',          'icon' => 'tree',            'color' => '#2b8a3e', 'sort_order' => 600],
             ['name' => 'Animals & Wildlife',    'icon' => 'paw',             'color' => '#2b8a3e', 'sort_order' => 610],
@@ -107,7 +108,7 @@ class PerspectiveCategorySeeder extends Seeder
             ['name' => 'Policy',                'icon' => 'file-lines',      'color' => '#7048e8', 'sort_order' => 700],
             ['name' => 'Activism',              'icon' => 'bullhorn',        'color' => '#7048e8', 'sort_order' => 710],
             ['name' => 'Human Rights',          'icon' => 'hand-fist',       'color' => '#7048e8', 'sort_order' => 720],
-            ['name' => 'Inequality',            'icon' => 'scale-unbalanced','color' => '#7048e8', 'sort_order' => 730],
+            ['name' => 'Inequality',            'icon' => 'scale-unbalanced', 'color' => '#7048e8', 'sort_order' => 730],
             ['name' => 'Corruption',            'icon' => 'hand',            'color' => '#7048e8', 'sort_order' => 740],
             ['name' => 'Democracy',             'icon' => 'person-booth',    'color' => '#7048e8', 'sort_order' => 750],
             ['name' => 'Protest & Dissent',     'icon' => 'bullhorn',        'color' => '#7048e8', 'sort_order' => 760],
@@ -120,24 +121,24 @@ class PerspectiveCategorySeeder extends Seeder
             ['name' => 'War & Conflict',        'icon' => 'jet-fighter',     'color' => '#495057', 'sort_order' => 810],
             ['name' => 'Displacement',          'icon' => 'person-walking-arrow-right', 'color' => '#495057', 'sort_order' => 820],
             ['name' => 'Emergency Services',    'icon' => 'truck-medical',   'color' => '#495057', 'sort_order' => 830],
-            ['name' => 'Disaster & Recovery',   'icon' => 'house-flood-water','color' => '#495057', 'sort_order' => 840],
+            ['name' => 'Disaster & Recovery',   'icon' => 'house-flood-water', 'color' => '#495057', 'sort_order' => 840],
             ['name' => 'Policing',              'icon' => 'shield-halved',   'color' => '#495057', 'sort_order' => 850],
 
             // ─── Faith & Meaning ──────────────────────────────────────────
             ['name' => 'Faith & Meaning',       'icon' => 'globe',           'color' => '#c2255c', 'sort_order' => 860],
             ['name' => 'Christianity',          'icon' => 'cross',           'color' => '#c2255c', 'sort_order' => 870],
-            ['name' => 'Islam',                 'icon' => 'star-and-crescent','color' => '#c2255c', 'sort_order' => 880],
+            ['name' => 'Islam',                 'icon' => 'star-and-crescent', 'color' => '#c2255c', 'sort_order' => 880],
             ['name' => 'Judaism',               'icon' => 'star-of-david',   'color' => '#c2255c', 'sort_order' => 890],
             ['name' => 'Hinduism',              'icon' => 'om',              'color' => '#c2255c', 'sort_order' => 900],
             ['name' => 'Buddhism',              'icon' => 'dharmachakra',    'color' => '#c2255c', 'sort_order' => 910],
             ['name' => 'Indigenous Traditions', 'icon' => 'feather',         'color' => '#c2255c', 'sort_order' => 920],
-            ['name' => 'Atheism & Secularism',  'icon' => 'circle-half-stroke','color' => '#c2255c', 'sort_order' => 930],
+            ['name' => 'Atheism & Secularism',  'icon' => 'circle-half-stroke', 'color' => '#c2255c', 'sort_order' => 930],
             ['name' => 'Meaning & Purpose',     'icon' => 'compass',         'color' => '#c2255c', 'sort_order' => 940],
 
             // ─── Technology & Future ──────────────────────────────────────
             ['name' => 'Technology',            'icon' => 'brain',           'color' => '#1098ad', 'sort_order' => 950],
-            ['name' => 'Artificial Intelligence','icon' => 'robot',          'color' => '#1098ad', 'sort_order' => 960],
-            ['name' => 'Privacy & Surveillance','icon' => 'eye',             'color' => '#1098ad', 'sort_order' => 970],
+            ['name' => 'Artificial Intelligence', 'icon' => 'robot',          'color' => '#1098ad', 'sort_order' => 960],
+            ['name' => 'Privacy & Surveillance', 'icon' => 'eye',             'color' => '#1098ad', 'sort_order' => 970],
             ['name' => 'Social Media',          'icon' => 'share-nodes',     'color' => '#1098ad', 'sort_order' => 980],
             ['name' => 'Cybersecurity',         'icon' => 'shield-halved',   'color' => '#1098ad', 'sort_order' => 990],
             ['name' => 'Open Source',           'icon' => 'code-branch',     'color' => '#1098ad', 'sort_order' => 1000],
@@ -168,7 +169,7 @@ class PerspectiveCategorySeeder extends Seeder
             ['name' => 'Digital Life',          'icon' => 'mobile-screen',   'color' => '#f08c00', 'sort_order' => 1210],
             ['name' => 'Neighbours & Local',    'icon' => 'house-user',      'color' => '#f08c00', 'sort_order' => 1220],
             ['name' => 'Pets',                  'icon' => 'paw',             'color' => '#f08c00', 'sort_order' => 1230],
-            ['name' => 'Celebrations & Rituals','icon' => 'cake-candles',    'color' => '#f08c00', 'sort_order' => 1240],
+            ['name' => 'Celebrations & Rituals', 'icon' => 'cake-candles',    'color' => '#f08c00', 'sort_order' => 1240],
             ['name' => 'Seasons & Weather',     'icon' => 'cloud-sun',       'color' => '#f08c00', 'sort_order' => 1250],
         ];
     }

@@ -5,6 +5,7 @@
 namespace Truvoicer\TfPerspectives\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -23,26 +24,25 @@ use Illuminate\Support\Carbon;
  *
  * Shoes are soft-deletable; {@see self::discussions()} are not.
  *
- * @property int          $id
- * @property int          $perspective_id
- * @property int          $user_id
- * @property string       $voice
- * @property string       $body
- * @property string|null  $mood
- * @property bool         $is_anonymous
- * @property int|null     $impact_rank
- * @property bool         $changed_my_view
- * @property Carbon|null  $marked_by_author_at
- * @property int          $discussions_count
- * @property int          $empathies_count
- * @property Carbon|null  $created_at
- * @property Carbon|null  $updated_at
- * @property Carbon|null  $deleted_at
- *
+ * @property int $id
+ * @property int $perspective_id
+ * @property int $user_id
+ * @property string $voice
+ * @property string $body
+ * @property string|null $mood
+ * @property bool $is_anonymous
+ * @property int|null $impact_rank
+ * @property bool $changed_my_view
+ * @property Carbon|null $marked_by_author_at
+ * @property int $discussions_count
+ * @property int $empathies_count
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
+ * @property Carbon|null $deleted_at
  * @property-read Perspective $perspective
- * @property-read \App\Models\User $author
- * @property-read \Illuminate\Database\Eloquent\Collection<int, ShoeDiscussion> $discussions
- * @property-read \Illuminate\Database\Eloquent\Collection<int, ShoeDiscussion> $rootDiscussions
+ * @property-read User $author
+ * @property-read Collection<int, ShoeDiscussion> $discussions
+ * @property-read Collection<int, ShoeDiscussion> $rootDiscussions
  *
  * @method static Builder|PerspectiveShoe ranked()
  * @method static Builder|PerspectiveShoe changedView()
@@ -71,14 +71,14 @@ class PerspectiveShoe extends Model
      * @var array<string, string>
      */
     protected $casts = [
-        'perspective_id'      => 'integer',
-        'user_id'             => 'integer',
-        'is_anonymous'        => 'boolean',
-        'impact_rank'         => 'integer',
-        'changed_my_view'     => 'boolean',
+        'perspective_id' => 'integer',
+        'user_id' => 'integer',
+        'is_anonymous' => 'boolean',
+        'impact_rank' => 'integer',
+        'changed_my_view' => 'boolean',
         'marked_by_author_at' => 'datetime',
-        'discussions_count'   => 'integer',
-        'empathies_count'     => 'integer',
+        'discussions_count' => 'integer',
+        'empathies_count' => 'integer',
     ];
 
     /**
@@ -106,7 +106,7 @@ class PerspectiveShoe extends Model
      */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(config('auth.providers.users.model'), 'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /**
@@ -135,7 +135,7 @@ class PerspectiveShoe extends Model
      * Shoes without an `impact_rank` are pushed below ranked ones; ties on
      * rank fall back to empathy count and then creation time.
      *
-     * @param  Builder<PerspectiveShoe> $query
+     * @param  Builder<PerspectiveShoe>  $query
      * @return Builder<PerspectiveShoe>
      */
     public function scopeRanked(Builder $query): Builder
@@ -150,7 +150,7 @@ class PerspectiveShoe extends Model
     /**
      * Only shoes the perspective author has marked as view-changing.
      *
-     * @param  Builder<PerspectiveShoe> $query
+     * @param  Builder<PerspectiveShoe>  $query
      * @return Builder<PerspectiveShoe>
      */
     public function scopeChangedView(Builder $query): Builder

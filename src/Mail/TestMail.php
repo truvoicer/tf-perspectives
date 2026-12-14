@@ -36,8 +36,11 @@ class TestMail extends Mailable
      */
     public function content(): Content
     {
+        /** @phpstan-var view-string $view */
+        $view = 'emails.test';
+
         return new Content(
-            view: 'emails.test',
+            view: $view,
         );
     }
 

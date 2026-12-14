@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Policies/ShoeDiscussionPolicy.php
 
 namespace Truvoicer\TfPerspectives\Policies;

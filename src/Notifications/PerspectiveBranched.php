@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Notifications/PerspectiveBranched.php
 
 namespace Truvoicer\TfPerspectives\Notifications;
@@ -24,16 +25,16 @@ class PerspectiveBranched extends Notification
     public function toArray($notifiable): array
     {
         return [
-            'kind'                => 'branch',
-            'actor'               => [
-                'id'     => $this->actor->id,
-                'first_name'   => $this->actor->first_name,
-                'last_name'   => $this->actor->last_name,
+            'kind' => 'branch',
+            'actor' => [
+                'id' => $this->actor->id,
+                'first_name' => $this->actor->first_name,
+                'last_name' => $this->actor->last_name,
                 'display_name' => $this->actor->display_name ?? 'user-'.$this->actor->id,
             ],
-            'perspective_id'      => $this->perspective->id,
+            'perspective_id' => $this->perspective->id,
             'perspective_excerpt' => mb_substr($this->perspective->body, 0, 120),
-            'message'             => "{$this->actor->first_name} {$this->actor->last_name} stepped into your shoes.",
+            'message' => "{$this->actor->first_name} {$this->actor->last_name} stepped into your shoes.",
         ];
     }
 }

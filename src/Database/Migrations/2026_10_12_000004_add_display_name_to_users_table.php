@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/database/migrations/2025_01_01_000004_add_display_name_to_users_table.php
 
 use Illuminate\Database\Migrations\Migration;
@@ -62,7 +63,7 @@ return new class extends Migration
             if (Schema::hasColumn('users', 'display_name')) {
                 try {
                     $table->dropUnique('users_display_name_unique');
-                } catch (\Throwable $e) {
+                } catch (Throwable $e) {
                     // Index didn't exist under that name — ignore.
                 }
 

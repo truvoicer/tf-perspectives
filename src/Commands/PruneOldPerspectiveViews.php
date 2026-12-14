@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Console/PruneOldPerspectiveViews.php
 
 namespace Truvoicer\TfPerspectives\Commands;
@@ -9,6 +10,7 @@ use Truvoicer\TfPerspectives\Models\PerspectiveView;
 class PruneOldPerspectiveViews extends Command
 {
     protected $signature = 'tf-perspectives:prune-views {--days=365}';
+
     protected $description = 'Delete perspective views older than N days.';
 
     public function handle(): int

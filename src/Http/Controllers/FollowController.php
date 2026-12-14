@@ -1,18 +1,20 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/FollowController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Notifications\UserFollowed;
-use App\Models\User;
 
 class FollowController extends Controller
 {
     public function toggle(Request $request, User $user)
     {
         $profile = $user;
-        $me      = $request->user();
+        /** @var User|null $me */
+        $me = $request->user();
 
         abort_if($profile->id === $me->id, 422, 'You cannot follow yourself.');
 

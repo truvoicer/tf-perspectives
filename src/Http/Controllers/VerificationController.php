@@ -1,9 +1,11 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/VerificationController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
 
 use Illuminate\Auth\Events\Verified;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 
@@ -11,12 +13,14 @@ class VerificationController extends Controller
 {
     public function verify(EmailVerificationRequest $request)
     {
-        if ($request->user()->hasVerifiedEmail()) {
+        /** @var MustVerifyEmail $user */
+        $user = $request->user();
+        if ($user->hasVerifiedEmail()) {
             return redirect()->route('perspectives.index');
         }
 
-        if ($request->user()->markEmailAsVerified()) {
-            event(new Verified($request->user()));
+        if ($user->markEmailAsVerified()) {
+            event(new Verified($user));
         }
 
         return redirect()->route('perspectives.index')->with('success', 'Email verified!');

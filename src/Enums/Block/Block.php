@@ -202,7 +202,7 @@ enum Block: string
     public static function getData(): array
     {
         return array_map(
-            fn($case) => [
+            fn ($case) => [
                 'value' => $case->value,
                 'label' => $case->label(),
                 'schema' => $case->schema(),
@@ -272,5 +272,4 @@ enum Block: string
             'margin' => $spacingRule,
         ];
     }
-
 }

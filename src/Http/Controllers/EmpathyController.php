@@ -1,11 +1,11 @@
 <?php
+
 // app/Http/Controllers/EmpathyController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
 
-use Truvoicer\TfPerspectives\Models\Perspective;
 use Illuminate\Http\Request;
-use Truvoicer\TfPerspectives\Http\Controllers\Controller;
+use Truvoicer\TfPerspectives\Models\Perspective;
 
 class EmpathyController extends Controller
 {

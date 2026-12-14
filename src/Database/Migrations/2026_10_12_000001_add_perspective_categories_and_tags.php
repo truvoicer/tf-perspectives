@@ -1,4 +1,5 @@
 <?php
+
 // .../database/migrations/2025_01_01_000001_create_categories_and_tags_tables.php
 
 use Illuminate\Database\Migrations\Migration;
@@ -35,7 +36,7 @@ return new class extends Migration
         Schema::table('perspectives', function (Blueprint $table) {
             if (! Schema::hasColumn('perspectives', 'perspective_category_id')) {
                 $table->foreignId('perspective_category_id')->nullable()->after('user_id')
-                      ->constrained()->nullOnDelete();
+                    ->constrained()->nullOnDelete();
             }
             if (! Schema::hasColumn('perspectives', 'mood')) {
                 $table->string('mood', 32)->nullable()->after('voice');

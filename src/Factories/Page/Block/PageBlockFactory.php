@@ -2,17 +2,17 @@
 
 namespace Truvoicer\TfPerspectives\Factories\Page\Block;
 
-use Truvoicer\TruFetcherCore\Contracts\Page\Block\PageBlockInterface;
 use Truvoicer\TfPerspectives\Enums\Block\Block;
-use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesCategoryBlock;
 use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesBreadcrumbsBlock;
+use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesCategoryBlock;
+use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesCategoryThreadBlock;
 use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesFeaturedBlock;
 use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesFeedBlock;
-use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesStatsBlock;
-use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesThreadBlock;
 use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesSearchBlock;
 use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesSearchResultsBlock;
-use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesCategoryThreadBlock;
+use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesStatsBlock;
+use Truvoicer\TfPerspectives\Services\Page\Block\PerspectivesThreadBlock;
+use Truvoicer\TruFetcherCore\Contracts\Page\Block\PageBlockInterface;
 use Truvoicer\TruFetcherCore\Factories\Page\Block\PageBlockFactory as BlockPageBlockFactory;
 
 class PageBlockFactory extends BlockPageBlockFactory

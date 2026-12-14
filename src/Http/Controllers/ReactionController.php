@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/ReactionController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
@@ -31,8 +32,8 @@ class ReactionController extends Controller
         } else {
             Reaction::create([
                 'perspective_id' => $perspective->id,
-                'user_id'        => $userId,
-                'type'           => $data['type'],
+                'user_id' => $userId,
+                'type' => $data['type'],
             ]);
 
             if ($perspective->user_id !== $userId) {

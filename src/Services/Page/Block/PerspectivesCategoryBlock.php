@@ -19,6 +19,7 @@ class PerspectivesCategoryBlock extends PerspectivesBlock
     ): array {
 
         $data = $block->getData();
+
         return [
             'user' => Inertia::optional(
                 function () {
@@ -38,6 +39,7 @@ class PerspectivesCategoryBlock extends PerspectivesBlock
         $user = $this->getUser();
 
         $data = $block->getData();
+
         return [
             'user' => $user ? $this->userResource::make($user) : null,
             ...$this->buildPermalinks($data),

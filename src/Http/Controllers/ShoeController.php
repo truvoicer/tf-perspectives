@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Controllers/ShoeController.php
 
 namespace Truvoicer\TfPerspectives\Http\Controllers;
@@ -17,17 +18,15 @@ class ShoeController extends Controller
 {
     use TransformsShoes;
 
-    public function __construct(private ShoeService $shoes)
-    {
-    }
+    public function __construct(private ShoeService $shoes) {}
 
     /** POST /perspectives/{perspective}/shoes */
     public function store(Request $request, Perspective $perspective)
     {
         $data = $request->validate([
-            'voice'        => ['required', 'string', 'max:120'],
-            'body'         => ['required', 'string', 'min:10', 'max:2000'],
-            'mood'         => ['nullable', 'string', 'max:32'],
+            'voice' => ['required', 'string', 'max:120'],
+            'body' => ['required', 'string', 'min:10', 'max:2000'],
+            'mood' => ['nullable', 'string', 'max:32'],
             'is_anonymous' => ['nullable', 'boolean'],
         ]);
 
@@ -43,6 +42,7 @@ class ShoeController extends Controller
         if ($perspective->user_id !== $request->user()->id) {
             $perspective->author->notify(new ShoeAdded($shoe));
         }
+
         return redirect()->back();
     }
 
@@ -52,16 +52,16 @@ class ShoeController extends Controller
         Gate::authorize('update', $perspectiveShoe);
 
         $data = $request->validate([
-            'voice'        => ['required', 'string', 'max:120'],
-            'body'         => ['required', 'string', 'min:10', 'max:2000'],
-            'mood'         => ['nullable', 'string', 'max:32'],
+            'voice' => ['required', 'string', 'max:120'],
+            'body' => ['required', 'string', 'min:10', 'max:2000'],
+            'mood' => ['nullable', 'string', 'max:32'],
             'is_anonymous' => ['nullable', 'boolean'],
         ]);
 
         $perspectiveShoe->update([
-            'voice'        => $data['voice'],
-            'body'         => $data['body'],
-            'mood'         => $data['mood'] ?? null,
+            'voice' => $data['voice'],
+            'body' => $data['body'],
+            'mood' => $data['mood'] ?? null,
             'is_anonymous' => (bool) ($data['is_anonymous'] ?? false),
         ]);
 
@@ -82,8 +82,8 @@ class ShoeController extends Controller
     public function discuss(Perspective $perspective, PerspectiveShoe $perspectiveShoe, Request $request)
     {
         $data = $request->validate([
-            'body'         => ['required', 'string', 'min:2', 'max:1000'],
-            'parent_id'    => ['nullable', 'integer', 'exists:shoe_discussions,id'],
+            'body' => ['required', 'string', 'min:2', 'max:1000'],
+            'parent_id' => ['nullable', 'integer', 'exists:shoe_discussions,id'],
             'is_anonymous' => ['nullable', 'boolean'],
         ]);
 
@@ -101,6 +101,7 @@ class ShoeController extends Controller
                 new ShoeDiscussed($discussion, $perspectiveShoe)
             );
         }
+
         return redirect()->back();
     }
 
@@ -119,12 +120,12 @@ class ShoeController extends Controller
      * follow-up, but the endpoint shape is here so nothing has to move
      * when you enable it.
      */
-    public function markImpact(Perspective $perspective,  PerspectiveShoe $perspectiveShoe, Request $request)
+    public function markImpact(Perspective $perspective, PerspectiveShoe $perspectiveShoe, Request $request)
     {
         Gate::authorize('markImpact', $perspectiveShoe);
 
         $data = $request->validate([
-            'impact_rank'     => ['nullable', 'integer', 'min:1', 'max:255'],
+            'impact_rank' => ['nullable', 'integer', 'min:1', 'max:255'],
             'changed_my_view' => ['nullable', 'boolean'],
         ]);
 

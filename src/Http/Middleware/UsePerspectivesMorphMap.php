@@ -1,4 +1,5 @@
 <?php
+
 // packages/truvoicer/tf-perspectives/src/Http/Middleware/UsePerspectivesMorphMap.php
 
 namespace Truvoicer\TfPerspectives\Http\Middleware;
@@ -10,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
 use Symfony\Component\HttpFoundation\Response;
 use Truvoicer\TfPerspectives\Enums\MorphEntity;
+use Truvoicer\TfPerspectives\Models\User;
 
 class UsePerspectivesMorphMap
 {
@@ -20,7 +22,7 @@ class UsePerspectivesMorphMap
 
         Config::set(
             'auth.providers.users.model',
-            \Truvoicer\TfPerspectives\Models\User::class,
+            User::class,
         );
 
         // Drop any cached guard instance so the next auth() call reads
