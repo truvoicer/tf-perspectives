@@ -42,7 +42,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('perspectives.index'))
+        return redirect()->intended(route(config('tf-perspectives.routes.feed')))
             ->with('success', 'Welcome! Please check your email to verify your account.');
     }
 
@@ -84,7 +84,7 @@ class AuthController extends Controller
         );
 
         return $status === Password::PASSWORD_RESET
-            ? redirect()->route('perspectives.login')->with('success', __($status))
+            ? redirect()->route(config('tf-perspectives.routes.login'))->with('success', __($status))
             : back()->withErrors(['email' => [__($status)]]);
     }
 
@@ -120,7 +120,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('perspectives.index'));
+        return redirect()->intended(route(config('tf-perspectives.routes.feed')));
     }
 
     public function logout(Request $request)
@@ -129,6 +129,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('perspectives.index');
+        return redirect()->route(config('tf-perspectives.routes.feed'));
     }
 }

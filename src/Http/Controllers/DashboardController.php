@@ -77,7 +77,7 @@ class DashboardController extends Controller
             })
             ->all();
 
-        return Inertia::render(config('tf-perspectives.auth_views.dashboard'), [
+        return Inertia::render(config('tf-perspectives.routes.dashboard'), [
             'stats' => [
                 'perspectives' => Perspective::where('user_id', $me->id)->whereNull('parent_id')->count(),
                 'branches' => Perspective::where('user_id', $me->id)->whereNotNull('parent_id')->count(),

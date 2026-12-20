@@ -35,7 +35,7 @@ class NotificationController extends Controller
                 ];
             });
 
-        return Inertia::render(config('tf-perspectives.auth_views.notifications'), [
+        return Inertia::render(config('tf-perspectives.routes.notifications'), [
             'notifications' => $paginator,
         ]);
     }

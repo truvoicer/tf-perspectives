@@ -49,7 +49,7 @@ class ProfileController extends Controller
             ? $profile->followers()->where('follower_id', $viewerId)->exists()
             : false;
 
-        return Inertia::render(config('tf-perspectives.auth_views.profile.show'), [
+        return Inertia::render(config('tf-perspectives.routes.profile.show'), [
             'profile' => [
                 'id' => $profile->id,
                 'first_name' => $profile->first_name,

@@ -31,27 +31,27 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
 
         Route::get('/login', function () {
             return inertia(
-                config('tf-perspectives.auth_views.login', 'auth'),
+                config('tf-perspectives.routes.login', 'auth'),
                 ['mode' => 'login'],
             );
         })->name('login');
 
         Route::get('/register', function () {
             return inertia(
-                config('tf-perspectives.auth_views.register', 'auth'),
+                config('tf-perspectives.routes.register', 'auth'),
                 ['mode' => 'register'],
             );
         })->name('register');
 
         Route::get('/forgot-password', function () {
             return inertia(
-                config('tf-perspectives.auth_views.forgot_password', 'auth/forgot-password'),
+                config('tf-perspectives.routes.forgot_password', 'auth/forgot-password'),
             );
         })->name('password.request');
 
         Route::get('/reset-password/{token}', function (string $token) {
             return inertia(
-                config('tf-perspectives.auth_views.reset_password', 'auth/reset-password'),
+                config('tf-perspectives.routes.reset_password', 'auth/reset-password'),
                 ['token' => $token],
             );
         })->name('password.reset');
@@ -61,7 +61,7 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/verify-email', function () {
             return inertia(
-                config('tf-perspectives.auth_views.verify_email', 'auth/verify-email'),
+                config('tf-perspectives.routes.verify_email', 'auth/verify-email'),
             );
         })->name('verification.notice');
 

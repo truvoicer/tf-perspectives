@@ -16,7 +16,7 @@ class VerificationController extends Controller
         /** @var MustVerifyEmail $user */
         $user = $request->user();
         if ($user->hasVerifiedEmail()) {
-            return redirect()->route('perspectives.index');
+            return redirect()->route(config('tf-perspectives.routes.feed'));
         }
 
         if ($user->markEmailAsVerified()) {
@@ -34,7 +34,7 @@ class VerificationController extends Controller
     public function send(Request $request)
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->route('perspectives.index');
+            return redirect()->route(config('tf-perspectives.routes.feed'));
         }
 
         $request->user()->sendEmailVerificationNotification();
