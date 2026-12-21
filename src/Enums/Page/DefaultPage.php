@@ -2,7 +2,9 @@
 
 namespace Truvoicer\TfPerspectives\Enums\Page;
 
+use Truvoicer\TfPerspectives\Enums\Block\Block;
 use Truvoicer\TruFetcherCore\Enums\Auth\Role\Role;
+use Truvoicer\TruFetcherCore\Enums\Page\PageLayout;
 
 enum DefaultPage: string
 {
@@ -16,7 +18,7 @@ enum DefaultPage: string
     case PERSPECTIVES_REGISTER = 'perspectives-register';
     case PERSPECTIVES_PROFILE = 'perspectives-profile';
     case PERSPECTIVES_DASHBOARD = 'perspectives-dashboard';
-    case PERSPECTIVES_BOOKMARK_INDEX = 'perspectives-bookmark-index';
+    case PERSPECTIVES_BOOKMARKS = 'perspectives-bookmarks';
     case PERSPECTIVES_LOGOUT = 'perspectives-logout';
 
     public function title(): string
@@ -32,7 +34,7 @@ enum DefaultPage: string
             self::PERSPECTIVES_REGISTER => 'Perspectives Register Page',
             self::PERSPECTIVES_PROFILE => 'Perspectives Profile Page',
             self::PERSPECTIVES_DASHBOARD => 'Perspectives Dashboard Page',
-            self::PERSPECTIVES_BOOKMARK_INDEX => 'Perspectives Bookmarks Page',
+            self::PERSPECTIVES_BOOKMARKS => 'Perspectives Bookmarks Page',
             self::PERSPECTIVES_LOGOUT => 'Perspectives Logout Page',
         };
     }
@@ -50,7 +52,7 @@ enum DefaultPage: string
             self::PERSPECTIVES_REGISTER => 'The perspectives registration page.',
             self::PERSPECTIVES_PROFILE => 'View a user profile in perspectives.',
             self::PERSPECTIVES_DASHBOARD => 'The user perspectives dashboard.',
-            self::PERSPECTIVES_BOOKMARK_INDEX => 'View bookmarked perspectives.',
+            self::PERSPECTIVES_BOOKMARKS => 'View bookmarked perspectives.',
             self::PERSPECTIVES_LOGOUT => 'The perspectives logout page.',
         };
     }
@@ -68,7 +70,7 @@ enum DefaultPage: string
             self::PERSPECTIVES_REGISTER => '/app/perspectives/register',
             self::PERSPECTIVES_PROFILE => '/app/perspectives/profile',
             self::PERSPECTIVES_DASHBOARD => '/app/perspectives/dashboard',
-            self::PERSPECTIVES_BOOKMARK_INDEX => '/app/perspectives/bookmarks',
+            self::PERSPECTIVES_BOOKMARKS => '/app/perspectives/bookmarks',
             self::PERSPECTIVES_LOGOUT => '/app/perspectives/logout',
         };
     }
@@ -83,14 +85,14 @@ enum DefaultPage: string
             self::PERSPECTIVES_SEARCH,
             self::PERSPECTIVES_SEARCH_RESULTS,
             self::PERSPECTIVES_LOGIN,
-            self::PERSPECTIVES_REGISTER,
-            self::PERSPECTIVES_PROFILE => [
+            self::PERSPECTIVES_REGISTER => [
                 Role::GUEST,
                 Role::USER,
                 Role::ADMIN,
             ],
+            self::PERSPECTIVES_PROFILE,
             self::PERSPECTIVES_DASHBOARD,
-            self::PERSPECTIVES_BOOKMARK_INDEX,
+            self::PERSPECTIVES_BOOKMARKS,
             self::PERSPECTIVES_LOGOUT => [
                 Role::USER,
                 Role::ADMIN,
@@ -108,20 +110,180 @@ enum DefaultPage: string
             self::PERSPECTIVES_SEARCH,
             self::PERSPECTIVES_SEARCH_RESULTS,
             self::PERSPECTIVES_LOGIN,
-            self::PERSPECTIVES_REGISTER,
-            self::PERSPECTIVES_PROFILE => PageLayout::DEFAULT_LAYOUT,
+            self::PERSPECTIVES_REGISTER => PageLayout::DEFAULT_LAYOUT,
+
+            self::PERSPECTIVES_PROFILE,
             self::PERSPECTIVES_DASHBOARD,
-            self::PERSPECTIVES_BOOKMARK_INDEX,
+            self::PERSPECTIVES_BOOKMARKS,
             self::PERSPECTIVES_LOGOUT => PageLayout::ACCOUNT_LAYOUT,
         };
     }
 
+    public function routeDefinition(): ?string
+    {
+        return match ($this) {
+            self::PERSPECTIVES_CATEGORY_THREAD => '/app/perspectives/category/{perspective_categories:slug}',
+            self::PERSPECTIVES_THREAD => '/app/perspective/{perspectives:id}',
+            default => null
+        };
+    }
+
+
     public function rows(): array
     {
-
         return match ($this) {
-
-            default => []
+            self::PERSPECTIVES_FEED => [
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_STATS->label(),
+                                    'name' => Block::PERSPECTIVES_STATS->value,
+                                    'value' => Block::PERSPECTIVES_STATS->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_STATS->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12 col-lg-9',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_FEED->label(),
+                                    'name' => Block::PERSPECTIVES_FEED->value,
+                                    'value' => Block::PERSPECTIVES_FEED->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_FEED->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                        [
+                            'class_name' => 'col-12 col-lg-3',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_FEATURED->label(),
+                                    'name' => Block::PERSPECTIVES_FEATURED->value,
+                                    'value' => Block::PERSPECTIVES_FEATURED->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_FEATURED->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            self::PERSPECTIVES_CATEGORIES => [
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_CATEGORY->label(),
+                                    'name' => Block::PERSPECTIVES_CATEGORY->value,
+                                    'value' => Block::PERSPECTIVES_CATEGORY->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_CATEGORY->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            self::PERSPECTIVES_CATEGORY_THREAD => [
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_CATEGORY_THREAD->label(),
+                                    'name' => Block::PERSPECTIVES_CATEGORY_THREAD->value,
+                                    'value' => Block::PERSPECTIVES_CATEGORY_THREAD->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_CATEGORY_THREAD->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            self::PERSPECTIVES_THREAD => [
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_THREAD->label(),
+                                    'name' => Block::PERSPECTIVES_THREAD->value,
+                                    'value' => Block::PERSPECTIVES_THREAD->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_THREAD->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            self::PERSPECTIVES_SEARCH => [
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_SEARCH->label(),
+                                    'name' => Block::PERSPECTIVES_SEARCH->value,
+                                    'value' => Block::PERSPECTIVES_SEARCH->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_SEARCH->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            self::PERSPECTIVES_SEARCH_RESULTS => [
+                [
+                    'class_name' => 'row',
+                    'columns' => [
+                        [
+                            'class_name' => 'col-12',
+                            'blocks' => [
+                                [
+                                    'label' => Block::PERSPECTIVES_SEARCH_RESULTS->label(),
+                                    'name' => Block::PERSPECTIVES_SEARCH_RESULTS->value,
+                                    'value' => Block::PERSPECTIVES_SEARCH_RESULTS->value,
+                                    'data' => [
+                                        ...Block::PERSPECTIVES_SEARCH_RESULTS->schema(),
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            default => [],
         };
     }
 }

@@ -4,6 +4,8 @@ namespace Truvoicer\TfPerspectives\Enums\Block;
 
 use Truvoicer\TfDbReadCore\Traits\Enum\EnumUtilityTrait;
 use Truvoicer\TfDbReadCore\Traits\Enum\SelectDataTrait;
+use Truvoicer\TfPerspectives\Enums\Perspective\PerspectivePageType;
+use Truvoicer\TfPerspectives\Models\Perspective;
 
 enum Block: string
 {
@@ -213,27 +215,25 @@ enum Block: string
 
     public function sharedSchema(): array
     {
+        $pageTypeFields = PerspectivePageType::fieldNames();
         return [
             'title' => '',
-            'thread_page' => null,
-            'feed_page' => null,
-            'search_page' => null,
-            'search_results_page' => null,
-            'categories_page' => null,
-            'category_thread_page' => null,
+            ...array_fill_keys($pageTypeFields, null),
         ];
     }
 
     public function sharedValidationRules(): array
     {
+        $pageTypeRules = array_combine(
+            PerspectivePageType::fieldNames(),
+            array_map(
+                fn ($field) => ['sometimes', 'numeric', 'exists:pages,id'],
+                PerspectivePageType::fieldNames()
+            )
+        );
         return [
             'title' => ['sometimes', 'string'],
-            'search_page' => ['sometimes', 'numeric', 'exists:pages,id'],
-            'search_results_page' => ['sometimes', 'numeric', 'exists:pages,id'],
-            'thread_page' => ['sometimes', 'numeric', 'exists:pages,id'],
-            'feed_page' => ['sometimes', 'numeric', 'exists:pages,id'],
-            'categories_page' => ['sometimes', 'numeric', 'exists:pages,id'],
-            'category_thread_page' => ['sometimes', 'numeric', 'exists:pages,id'],
+            ...$pageTypeRules,
         ];
     }
 

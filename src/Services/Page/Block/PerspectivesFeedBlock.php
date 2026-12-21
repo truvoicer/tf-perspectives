@@ -3,6 +3,7 @@
 namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Inertia\Inertia;
+use Truvoicer\TfPerspectives\Enums\Perspective\PerspectivePageType;
 use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Services\PerspectiveService;
 use Truvoicer\TruFetcherCore\Models\Page;
@@ -80,15 +81,6 @@ class PerspectivesFeedBlock extends PerspectivesBlock
         PageColumnBlock $block,
     ): array {
         $data = parent::parseData($block);
-        $pageTypes = [
-            'thread_page',
-            'feed_page',
-            'categories_page',
-            'category_thread_page',
-            'search_page',
-            'search_results_page',
-        ];
-
-        return $this->parsePageTypes($data, $pageTypes);
+        return $this->parsePageTypes($data, PerspectivePageType::fieldNames());
     }
 }

@@ -4,6 +4,7 @@ namespace Truvoicer\TfPerspectives\Services\Page\Block;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Truvoicer\TfPerspectives\Enums\Perspective\PerspectivePageType;
 use Truvoicer\TfPerspectives\Models\PerspectiveCategory;
 use Truvoicer\TruFetcherCore\Contracts\Override;
 use Truvoicer\TruFetcherCore\Models\Page;
@@ -63,41 +64,22 @@ class PerspectivesBlock extends PageBlock
         return Override::resolveClass(PerspectiveCategory::class)::where('slug', trim($route['value']))->first();
     }
 
-    protected function buildPermalinks(?array $data = [], ?array $pageTypes = [
-        'thread_page',
-        'feed_page',
-        'categories_page',
-        'category_thread_page',
-        'search_page',
-        'search_results_page',
-    ]): array
+    protected function buildPermalinks(?array $data = [], ?array $pageTypes = null): array
     {
         if (empty($data)) {
             return [];
         }
         $links = [];
+        if (empty($pageTypes)) {
+            $pageTypes = PerspectivePageType::fieldNames();
+        }
         $parsePageTypes = $this->parsePageTypes($data, $pageTypes, 'model');
-        foreach ($pageTypes as $key => $type) {
+        foreach ($pageTypes as $type) {
             if (! empty($parsePageTypes[$type]) && is_object($parsePageTypes[$type]) && Override::resolveClass(Page::class) === $parsePageTypes[$type]::class) {
-                switch ($type) {
-                    case 'thread_page':
-                        $links['threadPagePermalink'] = $parsePageTypes[$type]->getPermalink();
-                        break;
-                    case 'feed_page':
-                        $links['feedPagePermalink'] = $parsePageTypes[$type]->getPermalink();
-                        break;
-                    case 'categories_page':
-                        $links['categoriesPagePermalink'] = $parsePageTypes[$type]->getPermalink();
-                        break;
-                    case 'category_thread_page':
-                        $links['categoryThreadPagePermalink'] = $parsePageTypes[$type]->getPermalink();
-                        break;
-                    case 'search_page':
-                        $links['searchPagePermalink'] = $parsePageTypes[$type]->getPermalink();
-                        break;
-                    case 'search_results_page':
-                        $links['searchResultsPagePermalink'] = $parsePageTypes[$type]->getPermalink();
-                        break;
+                $permalinkKey = PerspectivePageType::tryFrom($type);
+                if ($permalinkKey) {
+                    $permalinkKey = $permalinkKey->permalinkKey();
+                    $links[$permalinkKey] = $parsePageTypes[$type]->getPermalink();
                 }
             }
         }

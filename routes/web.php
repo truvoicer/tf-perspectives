@@ -11,4 +11,5 @@ Route::middleware([
     SubstituteBindings::class, // Resolves {entity} into Entity model instance
 ])->group(function () {
     require __DIR__.'/web/perspectives.php';
+    require __DIR__.'/web/admin/admin.php';
 });
