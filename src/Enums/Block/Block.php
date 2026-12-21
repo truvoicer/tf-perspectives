@@ -5,7 +5,6 @@ namespace Truvoicer\TfPerspectives\Enums\Block;
 use Truvoicer\TfDbReadCore\Traits\Enum\EnumUtilityTrait;
 use Truvoicer\TfDbReadCore\Traits\Enum\SelectDataTrait;
 use Truvoicer\TfPerspectives\Enums\Perspective\PerspectivePageType;
-use Truvoicer\TfPerspectives\Models\Perspective;
 
 enum Block: string
 {
@@ -216,6 +215,7 @@ enum Block: string
     public function sharedSchema(): array
     {
         $pageTypeFields = PerspectivePageType::fieldNames();
+
         return [
             'title' => '',
             ...array_fill_keys($pageTypeFields, null),
@@ -231,6 +231,7 @@ enum Block: string
                 PerspectivePageType::fieldNames()
             )
         );
+
         return [
             'title' => ['sometimes', 'string'],
             ...$pageTypeRules,

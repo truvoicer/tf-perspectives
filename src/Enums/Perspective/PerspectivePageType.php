@@ -9,7 +9,7 @@ use Truvoicer\TruFetcherCore\Models\Page;
 
 enum PerspectivePageType: string
 {
-    use SelectDataTrait, EnumUtilityTrait;
+    use EnumUtilityTrait, SelectDataTrait;
 
     case FEED = 'feed';
     case CATEGORIES = 'categories';
@@ -23,7 +23,6 @@ enum PerspectivePageType: string
     case DASHBOARD = 'dashboard';
     case BOOKMARKS = 'bookmarks';
     case LOGOUT = 'logout';
-
 
     public function label(): string
     {
@@ -103,7 +102,6 @@ enum PerspectivePageType: string
         };
     }
 
-
     /**
      * @return array{key: string, label: string, fieldName: string}
      */
@@ -160,7 +158,7 @@ enum PerspectivePageType: string
                 'label' => 'Dashboard Page',
                 'fieldName' => $this->fieldName(),
             ],
-            PerspectivePageType::BOOKMARKS  => [
+            PerspectivePageType::BOOKMARKS => [
                 'key' => $this->value,
                 'label' => 'Bookmark Index Page',
                 'fieldName' => $this->fieldName(),
@@ -172,6 +170,7 @@ enum PerspectivePageType: string
             ],
         };
     }
+
     public static function getByFieldName(string $fieldName): ?PerspectivePageType
     {
         foreach (self::cases() as $case) {
@@ -185,11 +184,11 @@ enum PerspectivePageType: string
 
     public static function allAvailableConfigs(): array
     {
-        return array_map(fn($type) => $type->availableConfigs(), self::cases());
+        return array_map(fn ($type) => $type->availableConfigs(), self::cases());
     }
 
     public static function fieldNames(): array
     {
-        return array_map(fn($type) => $type->fieldName(), self::cases());
+        return array_map(fn ($type) => $type->fieldName(), self::cases());
     }
 }

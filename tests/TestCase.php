@@ -11,11 +11,11 @@ use Orchestra\Testbench\TestCase as Orchestra;
 use Truvoicer\TfDbReadCore\Models\Role;
 use Truvoicer\TfDbReadCore\Models\User as TfUser;
 use Truvoicer\TfDbReadCore\Services\Auth\AuthService;
-use Truvoicer\TruFetcherCore\Database\Seeders\PermissionSeeder;
-use Truvoicer\TruFetcherCore\Database\Seeders\RoleSeeder;
 use Truvoicer\TfPerspectives\Models\User;
 use Truvoicer\TfPerspectives\Tests\Doubles\TestUser;
 use Truvoicer\TfPerspectives\TfPerspectivesServiceProvider;
+use Truvoicer\TruFetcherCore\Database\Seeders\PermissionSeeder;
+use Truvoicer\TruFetcherCore\Database\Seeders\RoleSeeder;
 
 abstract class TestCase extends Orchestra
 {

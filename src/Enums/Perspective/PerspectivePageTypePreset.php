@@ -10,21 +10,17 @@ use Truvoicer\TruFetcherCore\Models\Page;
 
 enum PerspectivePageTypePreset: string
 {
-    use SelectDataTrait, EnumUtilityTrait;
+    use EnumUtilityTrait, SelectDataTrait;
 
     case DEFAULT = 'default';
 
     public function label(): string
     {
-        return match($this) {
+        return match ($this) {
             self::DEFAULT => 'Default',
         };
     }
 
-
-    /**
-     * @return array{key: string, label: string, fieldName: string}
-     */
     public function config(): array
     {
         return match ($this) {
@@ -32,20 +28,18 @@ enum PerspectivePageTypePreset: string
         };
     }
 
-
     /**
      * @return list<array{key: string, label: string, fieldName: string}>
      */
     public static function configs(): array
     {
         return array_map(
-            static fn(self $case): array => $case->config(),
+            static fn (self $case): array => $case->config(),
             self::cases(),
         );
     }
 
-
-  /**
+    /**
      * Returns all configs with a `page` key containing the matching PageResource
      * (or null if no page exists for that slug), fetched in a single query.
      *

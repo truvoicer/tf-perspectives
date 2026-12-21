@@ -8,7 +8,6 @@ use Truvoicer\TfPerspectives\Http\Controllers\DashboardController;
 use Truvoicer\TfPerspectives\Http\Controllers\EmpathyController;
 use Truvoicer\TfPerspectives\Http\Controllers\FollowController;
 use Truvoicer\TfPerspectives\Http\Controllers\NotificationController;
-use Truvoicer\TfPerspectives\Http\Controllers\PageTypeDefaultConfigController;
 use Truvoicer\TfPerspectives\Http\Controllers\PerspectiveCategoryController;
 use Truvoicer\TfPerspectives\Http\Controllers\PerspectiveController;
 use Truvoicer\TfPerspectives\Http\Controllers\ProfileController;
@@ -74,7 +73,7 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
             ->middleware('throttle:6,1')
             ->name('verification.send');
 
-        Route::get('/account', fn() => inertia('account'))->name('account');
+        Route::get('/account', fn () => inertia('account'))->name('account');
     });
 
     // ── Main app ────────────────────────────────────────────────────────

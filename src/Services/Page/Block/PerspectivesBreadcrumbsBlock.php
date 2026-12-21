@@ -173,6 +173,7 @@ class PerspectivesBreadcrumbsBlock extends PerspectivesBlock
         PageColumnBlock $block,
     ): array {
         $data = parent::parseData($block);
+
         return $this->parsePageTypes($data, PerspectivePageType::fieldNames());
     }
 }

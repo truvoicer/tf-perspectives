@@ -137,6 +137,7 @@ class PerspectiveService
             if (! $p instanceof Perspective) {
                 return [];
             }
+
             return $this->transform($p, $viewerId);
         });
     }

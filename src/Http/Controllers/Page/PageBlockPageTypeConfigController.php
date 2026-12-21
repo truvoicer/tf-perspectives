@@ -10,15 +10,10 @@ use Truvoicer\TruFetcherCore\Contracts\Override;
 
 class PageBlockPageTypeConfigController extends Controller
 {
-
     public function __invoke()
     {
         $pageTypeEnum = Override::resolveClass(PerspectivePageType::class);
 
-        if (!method_exists($pageTypeEnum, 'allAvailableConfigs')) {
-            throw new \RuntimeException('The allAvailableConfigs method does not exist on the page type enum.');
-        }
         return response()->json($pageTypeEnum::allAvailableConfigs());
     }
-
 }

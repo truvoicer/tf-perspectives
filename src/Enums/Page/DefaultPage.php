@@ -39,7 +39,7 @@ enum DefaultPage: string
         };
     }
 
-    public function description(): ?string
+    public function description(): string
     {
         return match ($this) {
             self::PERSPECTIVES_FEED => 'The perspectives feed page.',
@@ -57,7 +57,7 @@ enum DefaultPage: string
         };
     }
 
-    public function permalink(): ?string
+    public function permalink(): string
     {
         return match ($this) {
             self::PERSPECTIVES_FEED => '/app/perspectives',
@@ -127,7 +127,6 @@ enum DefaultPage: string
             default => null
         };
     }
-
 
     public function rows(): array
     {
