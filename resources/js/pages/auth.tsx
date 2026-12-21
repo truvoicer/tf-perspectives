@@ -59,7 +59,6 @@ export default function Auth({ mode, status }: AuthProps) {
     useEffect(() => {
         setFbPostHandlers({
             onSuccess: () => {
-                console.log('Facebook login successful');
             },
             onError: (errors) => {
                 console.error('Facebook login errors', { errors });
@@ -68,7 +67,6 @@ export default function Auth({ mode, status }: AuthProps) {
 
         setGooglePostHandlers({
             onSuccess: () => {
-                console.log('Google login successful');
             },
             onError: (errors) => {
                 console.error('Google login errors', { errors });
