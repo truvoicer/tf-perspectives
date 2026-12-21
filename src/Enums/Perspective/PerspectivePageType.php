@@ -172,6 +172,17 @@ enum PerspectivePageType: string
             ],
         };
     }
+    public static function getByFieldName(string $fieldName): ?PerspectivePageType
+    {
+        foreach (self::cases() as $case) {
+            if ($case->fieldName() === $fieldName) {
+                return $case;
+            }
+        }
+
+        return null;
+    }
+
     public static function allAvailableConfigs(): array
     {
         return array_map(fn($type) => $type->availableConfigs(), self::cases());

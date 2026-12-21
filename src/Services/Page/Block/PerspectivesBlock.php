@@ -74,9 +74,10 @@ class PerspectivesBlock extends PageBlock
             $pageTypes = PerspectivePageType::fieldNames();
         }
         $parsePageTypes = $this->parsePageTypes($data, $pageTypes, 'model');
+
         foreach ($pageTypes as $type) {
             if (! empty($parsePageTypes[$type]) && is_object($parsePageTypes[$type]) && Override::resolveClass(Page::class) === $parsePageTypes[$type]::class) {
-                $permalinkKey = PerspectivePageType::tryFrom($type);
+                $permalinkKey = PerspectivePageType::getByFieldName($type);
                 if ($permalinkKey) {
                     $permalinkKey = $permalinkKey->permalinkKey();
                     $links[$permalinkKey] = $parsePageTypes[$type]->getPermalink();
