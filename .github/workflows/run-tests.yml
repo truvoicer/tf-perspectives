@@ -34,6 +34,19 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath
           coverage: none
 
+      - name: Setup SSH for private package access
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.TF_CORE_SSH_PK }}
+
+      - name: Add GitHub to known hosts
+        run: ssh-keyscan github.com >> ~/.ssh/known_hosts
+
+      - name: Test SSH connection
+        run: |
+          ssh -T git@github.com || true
+          # This should show "Hi truvoicer! You've successfully authenticated..."
+
       - name: Configure Composer GitHub token
         run: composer config -g github-oauth.github.com "${{ secrets.TF_CORE_PKGS_PAT_TOKEN }}"
 
