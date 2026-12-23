@@ -85,6 +85,8 @@ class PerspectivesBlock extends PageBlock
             }
         }
 
-        return $links;
+        return [
+            'permalinks' => $links,
+        ];
     }
 }
