@@ -107,7 +107,7 @@ Route::prefix('perspectives')->name('perspectives.')->group(function () {
         });
     });
 
-    Route::get('/categories', [PerspectiveCategoryController::class, 'index'])->name('categories');
+    Route::get('/categories', [PerspectiveCategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/{slug}', [PerspectiveCategoryController::class, 'show'])->name('categories.show');
 
     Route::get('/search', [SearchController::class, 'index'])->name('search');
